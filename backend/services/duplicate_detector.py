@@ -176,3 +176,4 @@ def detect_duplicates(claim_data: Dict[str, Any], db: Session) -> DuplicateDetec
         matches=matches[:5],  # Top 5 most relevant matches
         summary=summary
     )
+

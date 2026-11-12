@@ -73,6 +73,22 @@
   - Mounted `investigation_router` in `app.py`.
   - Added comprehensive unit tests in `tests/test_duplicate_policy.py` (10 tests covering exact duplicates, repeat claims, near-date duplicates, clean claims, active/not started/expired policies, inceptional flags, and API endpoints).
 
+## [Phase 5] - AI Reasoning & Senior Review Agents
+- Date: 2026-11-12
+- Branch: `phase-5-ai-agents`
+- Scope: Groq LLM integration, prompt injection defense, Fraud Reasoning Agent, Senior Investigation Review Agent, Python hallucination defense, deterministic fallbacks.
+- Changes Implemented:
+  - Integrated Groq API SDK with configured LLM and strict 15-second timeouts.
+  - Implemented prompt injection defense: untrusted user narrative and OCR excerpts are strictly isolated inside `<untrusted_user_data>` blocks with system instructions to ignore embedded commands.
+  - Developed `run_fraud_reasoning_agent` in `backend/services/agent_service.py` to synthesize evidence across ML, RC verification, duplicate detection, and policy coverage into structured Pydantic JSON.
+  - Developed `run_senior_review_agent` acting as an independent Senior Claims Investigation Officer evaluating reasoning against raw evidence and classifying outcomes (`APPROVED_FOR_PROCESSING`, `REQUIRES_MANUAL_REVIEW`, `INSUFFICIENT_EVIDENCE`, `INVESTIGATION_FLAGGED`).
+  - Implemented automated Python post-check hallucination defense (`verify_agent_facts`) verifying that reviewer statements cite actual facts present in input evidence.
+  - Implemented full deterministic fallback engines for both agents ensuring zero downtime if the Groq API is unavailable or times out.
+  - Created FastAPI router in `backend/routers/agent_router.py` serving `POST /api/agents/analyze`, `POST /api/agents/fraud-reasoning`, and `POST /api/agents/senior-review`.
+  - Mounted `agent_router` in `app.py`.
+  - Added comprehensive unit tests in `tests/test_agents.py` (7 tests covering sanitization, deterministic fallbacks, hallucination detection, repeat claim distinction, live multi-agent execution, and API endpoints).
+
+
 
 
 

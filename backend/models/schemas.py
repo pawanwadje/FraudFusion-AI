@@ -96,6 +96,29 @@ class PolicyValidationRequest(BaseModel):
     policy_expiry_date: str
     accident_date: str
 
+class FraudReasoningResult(BaseModel):
+    investigation_summary: str
+    evidence_found: List[str] = []
+    suspicious_indicators: List[str] = []
+    missing_information: List[str] = []
+    supporting_reasons: List[str] = []
+    recommended_next_action: str
+    is_fallback: bool = False
+
+class SeniorReviewResult(BaseModel):
+    review_status: str  # APPROVED_FOR_PROCESSING, REQUIRES_MANUAL_REVIEW, INSUFFICIENT_EVIDENCE, INVESTIGATION_FLAGGED
+    observations: List[str] = []
+    identified_contradictions: List[str] = []
+    corrections: List[str] = []
+    final_recommendation: str
+    review_summary: str
+    hallucination_flags: List[str] = []
+    is_fallback: bool = False
+
+class MultiAgentInvestigationResult(BaseModel):
+    fraud_reasoning: FraudReasoningResult
+    senior_review: SeniorReviewResult
+
 class ClaimSubmissionRequest(BaseModel):
     policy_number: str
     registration_number: str

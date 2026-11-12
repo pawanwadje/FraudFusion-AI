@@ -30,9 +30,11 @@ app.add_middleware(
 from backend.routers.ocr_router import router as ocr_router
 from backend.routers.rc_router import router as rc_router
 from backend.routers.investigation_router import router as investigation_router
+from backend.routers.agent_router import router as agent_router
 app.include_router(ocr_router)
 app.include_router(rc_router)
 app.include_router(investigation_router)
+app.include_router(agent_router)
 
 # Global variables for models and preprocessors
 models = {}

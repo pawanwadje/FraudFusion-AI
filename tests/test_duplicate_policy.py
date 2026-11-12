@@ -170,3 +170,4 @@ def test_investigation_api_endpoints():
     })
     assert res_dup.status_code == 200
     assert res_dup.json()["highest_match_category"] == "NO_MATCH_FOUND"
+
