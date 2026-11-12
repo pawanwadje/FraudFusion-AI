@@ -336,3 +336,4 @@ def verify_claim_against_rc(claim_data: Dict[str, Any], rc_data: Dict[str, Any])
         discrepancies_summary=summary,
         recommendation=recommendation
     )
+

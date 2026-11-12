@@ -18,3 +18,4 @@ def verify_rc_endpoint(payload: RCVerificationRequest):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"RC Verification error: {str(e)}")
+

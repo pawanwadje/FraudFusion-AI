@@ -59,5 +59,20 @@
   - Mounted `rc_router` in `app.py` while preserving existing prediction endpoints.
   - Added comprehensive unit tests in `tests/test_rc_verification.py` (exact match, name variations, registration mismatch, partial match, missing info, low OCR confidence, API endpoint).
 
+## [Phase 4] - Duplicate Claim Detection & Policy Validation
+- Date: 2026-11-12
+- Branch: `phase-4-duplicate-policy`
+- Scope: PostgreSQL duplicate query cross-referencing, multi-tier matching classification, date arithmetic coverage validation, and REST API.
+- Changes Implemented:
+  - Developed PostgreSQL-backed duplicate detector in `backend/services/duplicate_detector.py` querying `historical_claims` and `new_claims`.
+  - Implemented 4-tier duplicate classification: `EXACT_DUPLICATE` (hash/details match), `POTENTIAL_DUPLICATE` (near-date/profile similarity), `REPEATED_CLAIM` (same vehicle, distinct accident date), and `NO_MATCH_FOUND`.
+  - Enforced critical distinction: distinct accident dates for the same vehicle are accurately recognized as legitimate repeat history rather than duplicate submissions.
+  - Developed deterministic rule-based policy coverage validator in `backend/services/policy_validator.py` verifying accident dates against coverage windows (`POLICY_ACTIVE`, `POLICY_NOT_STARTED`, `POLICY_EXPIRED`, `INSUFFICIENT_DATA`).
+  - Added inceptional risk flag ($\le 7$ days from inception) and pre-expiry risk flag ($\le 7$ days before expiration).
+  - Created FastAPI router in `backend/routers/investigation_router.py` serving `POST /api/investigation/check-duplicates` and `POST /api/investigation/validate-policy`.
+  - Mounted `investigation_router` in `app.py`.
+  - Added comprehensive unit tests in `tests/test_duplicate_policy.py` (10 tests covering exact duplicates, repeat claims, near-date duplicates, clean claims, active/not started/expired policies, inceptional flags, and API endpoints).
+
+
 
 

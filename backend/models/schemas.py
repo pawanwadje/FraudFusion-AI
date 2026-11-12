@@ -63,6 +63,39 @@ class RCVerificationRequest(BaseModel):
     claim_data: Dict[str, Any]
     rc_data: Dict[str, Any]
 
+class DuplicateMatchDetail(BaseModel):
+    matched_claim_id: str
+    is_historical: bool = True
+    match_category: str  # EXACT_DUPLICATE, POTENTIAL_DUPLICATE, REPEATED_CLAIM, NO_MATCH_FOUND
+    similarity_score: float = Field(default=0.0, ge=0.0, le=1.0)
+    matching_fields: List[str] = []
+    match_reason: str
+    matched_claim_summary: Dict[str, Any] = {}
+
+class DuplicateDetectionResult(BaseModel):
+    has_duplicate: bool = False
+    highest_match_category: str = "NO_MATCH_FOUND"
+    highest_similarity_score: float = 0.0
+    matches_count: int = 0
+    matches: List[DuplicateMatchDetail] = []
+    summary: str
+
+class PolicyValidationResult(BaseModel):
+    status: str  # POLICY_ACTIVE, POLICY_NOT_STARTED, POLICY_EXPIRED, INSUFFICIENT_DATA
+    is_valid: bool = False
+    policy_start_date: Optional[str] = None
+    policy_expiry_date: Optional[str] = None
+    accident_date: Optional[str] = None
+    days_difference: Optional[int] = None
+    explanation: str
+    inceptional_flag: bool = False
+    pre_expiry_flag: bool = False
+
+class PolicyValidationRequest(BaseModel):
+    policy_start_date: str
+    policy_expiry_date: str
+    accident_date: str
+
 class ClaimSubmissionRequest(BaseModel):
     policy_number: str
     registration_number: str
