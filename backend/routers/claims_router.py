@@ -102,6 +102,7 @@ def submit_and_investigate_claim(payload: Dict[str, Any], db: Session = Depends(
         # 1. Generate unique claim identifier
         claim_seq = db.query(NewClaim).count() + 1
         claim_id = f"CLM-2026-{1000 + claim_seq}"
+        claim_data["claim_id"] = claim_id
 
         # 2. Extract and format dates
         from backend.services.policy_validator import parse_date_obj
@@ -161,7 +162,7 @@ def submit_and_investigate_claim(payload: Dict[str, Any], db: Session = Depends(
             load_artifacts()
         
         # Prepare 31-feature ML payload
-        raw_ml = payload.get("raw_ml_features")
+        raw_ml = payload.get("raw_ml_features") or payload.get("ml_features")
         if not raw_ml:
             from app import get_sample_claims
             raw_ml = get_sample_claims()["borderline_sample"]

@@ -26,12 +26,13 @@ from fastapi.testclient import TestClient
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
-from app import app, load_artifacts, models
+from app import app, load_artifacts, models, get_sample_claims
 
 def get_demo_scenarios():
     clean_suffix = uuid.uuid4().hex[:4].upper()
     mismatch_suffix = uuid.uuid4().hex[:4].upper()
     expired_suffix = uuid.uuid4().hex[:4].upper()
+    samples = get_sample_claims()
     
     return [
     {
@@ -66,7 +67,7 @@ def get_demo_scenarios():
                 "engine_number": "XXXXXXX1001",
                 "ocr_confidence": 0.98
             },
-            "ml_features": None
+            "raw_ml_features": samples["legit_sample"]
         }
     },
     {
@@ -101,7 +102,7 @@ def get_demo_scenarios():
                 "engine_number": "XXXXXXX9999",
                 "ocr_confidence": 0.95
             },
-            "ml_features": None
+            "raw_ml_features": samples["legit_sample"]
         }
     },
     {
@@ -136,7 +137,7 @@ def get_demo_scenarios():
                 "engine_number": "XXXXXXX1001",
                 "ocr_confidence": 0.97
             },
-            "ml_features": None
+            "raw_ml_features": samples["fraud_sample"]
         }
     },
     {
@@ -171,7 +172,7 @@ def get_demo_scenarios():
                 "engine_number": "XXXXXXX5566",
                 "ocr_confidence": 0.96
             },
-            "ml_features": None
+            "raw_ml_features": samples["legit_sample"]
         }
     },
     {
@@ -206,7 +207,7 @@ def get_demo_scenarios():
                 "engine_number": "XXXXXXX9999",
                 "ocr_confidence": 0.94
             },
-            "ml_features": None
+            "raw_ml_features": samples["fraud_sample"]
         }
     }
 ]
