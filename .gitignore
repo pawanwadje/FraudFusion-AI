@@ -8,3 +8,4 @@ __pycache__/
 !.env.example
 .ipynb_checkpoints/
 .DS_Store
+demo_reports/

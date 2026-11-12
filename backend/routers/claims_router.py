@@ -82,8 +82,22 @@ def submit_and_investigate_claim(payload: Dict[str, Any], db: Session = Depends(
     8. Persists consolidated dossier into verification_reports table.
     """
     try:
-        claim_data = payload.get("claim_data", {})
-        rc_extracted = payload.get("rc_extracted", {})
+        claim_data = dict(payload.get("claim_data") or payload.get("claim_details") or {})
+        rc_extracted = dict(payload.get("rc_extracted") or payload.get("rc_data") or {})
+        policy_info = dict(payload.get("policy_info") or {})
+        if policy_info:
+            for k, v in policy_info.items():
+                if k not in claim_data or not claim_data[k]:
+                    claim_data[k] = v
+        
+        if not claim_data.get("vehicle_make") and rc_extracted.get("vehicle_make"):
+            claim_data["vehicle_make"] = rc_extracted.get("vehicle_make")
+        if not claim_data.get("vehicle_model") and rc_extracted.get("vehicle_model"):
+            claim_data["vehicle_model"] = rc_extracted.get("vehicle_model")
+        if not claim_data.get("vehicle_class") and rc_extracted.get("vehicle_class"):
+            claim_data["vehicle_class"] = rc_extracted.get("vehicle_class")
+        if not claim_data.get("fuel_type") and rc_extracted.get("fuel_type"):
+            claim_data["fuel_type"] = rc_extracted.get("fuel_type")
         
         # 1. Generate unique claim identifier
         claim_seq = db.query(NewClaim).count() + 1
@@ -110,7 +124,7 @@ def submit_and_investigate_claim(payload: Dict[str, Any], db: Session = Depends(
             accident_date=p_accident,
             claim_amount=float(claim_data.get("claim_amount", 25000.0)),
             claim_category=claim_data.get("claim_category", "Own Damage"),
-            repair_shop_name=claim_data.get("repair_shop_name", "Apex Auto Care"),
+            repair_shop_name=claim_data.get("repair_shop_name") or claim_data.get("repair_shop_details", "Apex Auto Care"),
             claim_description=claim_data.get("claim_description", ""),
             rc_document_hash=rc_extracted.get("document_hash") or claim_data.get("rc_document_hash"),
             raw_ml_features=payload.get("raw_ml_features")
@@ -212,20 +226,30 @@ def submit_and_investigate_claim(payload: Dict[str, Any], db: Session = Depends(
         db.add(report)
         db.commit()
 
+        rc_dump = rc_ver_res.model_dump()
+        rc_dump["status"] = rc_ver_res.overall_status
+
+        dup_dump = dup_res.model_dump()
+        dup_dump["category"] = dup_res.highest_match_category
+
+        risk_dump = risk_res.model_dump()
+        risk_dump["overall_risk_score"] = risk_res.final_score
+        risk_dump["risk_level"] = risk_res.risk_category
+
         return {
             "status": "success",
             "claim_id": claim_id,
             "claim_data": new_claim.to_dict(),
             "rc_extracted": rc_extracted,
-            "rc_verification": rc_ver_res.model_dump(),
-            "duplicate_detection": dup_res.model_dump(),
+            "rc_verification": rc_dump,
+            "duplicate_detection": dup_dump,
             "policy_validation": pol_res.model_dump(),
             "ml_predictions": ml_res,
             "ml_prediction": ml_res,
             "agents": agent_res.model_dump(),
             "fraud_reasoning": agent_res.fraud_reasoning.model_dump(),
             "senior_review": agent_res.senior_review.model_dump(),
-            "risk_assessment": risk_res.model_dump()
+            "risk_assessment": risk_dump
         }
 
     except Exception as e:
