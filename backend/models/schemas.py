@@ -61,7 +61,8 @@ class RCVerificationResult(BaseModel):
 
 class RCVerificationRequest(BaseModel):
     claim_data: Dict[str, Any]
-    rc_data: Dict[str, Any]
+    rc_data: Optional[Dict[str, Any]] = None
+    rc_extracted: Optional[Dict[str, Any]] = None
 
 class DuplicateMatchDetail(BaseModel):
     matched_claim_id: str

@@ -17,7 +17,15 @@ async def extract_rc_endpoint(file: UploadFile = File(...)):
             raise HTTPException(status_code=400, detail="Uploaded file is empty.")
             
         result = process_rc_document(contents, file.filename or "unknown_rc_document")
-        return result
+        res_dict = result.model_dump()
+        res_dict["chassis_number"] = result.chassis_number_masked
+        res_dict["engine_number"] = result.engine_number_masked
+        res_dict["sha256_hash"] = result.document_hash
+        extracted = result.model_dump()
+        extracted["chassis_number"] = result.chassis_number_masked
+        extracted["engine_number"] = result.engine_number_masked
+        res_dict["extracted_data"] = extracted
+        return res_dict
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:

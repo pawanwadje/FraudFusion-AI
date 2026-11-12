@@ -605,8 +605,14 @@ def get_sample_claims():
 def get_model_details(model_name: str):
     """Return comprehensive hyperparameters, training details, metrics, and curve data for a specific model."""
     clean_key = model_name.lower().replace("-", "_").replace(" ", "_")
+    if clean_key == "rf":
+        clean_key = "random_forest"
+    elif clean_key == "xgb":
+        clean_key = "xgboost"
+    elif clean_key == "iso":
+        clean_key = "isolation_forest"
     if clean_key not in model_deep_details:
-        raise HTTPException(status_code=404, detail=f"Model '{model_name}' not found. Valid options: random_forest, xgboost, isolation_forest")
+        raise HTTPException(status_code=404, detail=f"Model '{model_name}' not found. Valid options: random_forest (rf), xgboost, isolation_forest (iso)")
     return model_deep_details[clean_key]
 
 # Serve static files & root routes explicitly

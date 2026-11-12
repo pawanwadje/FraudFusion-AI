@@ -12,7 +12,8 @@ def verify_rc_endpoint(payload: RCVerificationRequest):
     extracted RC document metadata deterministically.
     """
     try:
-        result = verify_claim_against_rc(payload.claim_data, payload.rc_data)
+        rc_info = payload.rc_data or payload.rc_extracted or {}
+        result = verify_claim_against_rc(payload.claim_data, rc_info)
         return result
     except Exception as e:
         import traceback
