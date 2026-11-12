@@ -108,3 +108,4 @@ def test_calculate_risk_api_endpoint():
     assert "risk_category" in data
     assert data["label"] == "Demonstration Investigation Risk Score – Not a Fraud Probability"
     assert "score_breakdown" in data
+

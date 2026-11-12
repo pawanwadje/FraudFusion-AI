@@ -176,7 +176,7 @@ class VerificationReport(Base):
     demonstration_risk_score = Column(Float, nullable=True)  # 0 to 100
     risk_category = Column(String(16), nullable=True)         # LOW, MEDIUM, HIGH
     score_breakdown = Column(JSON, nullable=True)
-    final_recommendation = Column(String(64), nullable=True)
+    final_recommendation = Column(Text, nullable=True)
 
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 

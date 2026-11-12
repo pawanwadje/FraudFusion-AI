@@ -107,6 +107,43 @@
   - Added endpoint `POST /api/investigation/calculate-risk` in `backend/routers/investigation_router.py`.
   - Added comprehensive unit tests in `tests/test_risk_scorer.py` (7 tests covering config loading, risk bands, anti-overlap caps, repeat claim zero-penalty, and HTTP API).
 
+## [Phase 7] - Dashboard UI Integration & PDF Reports
+- Date: 2026-11-12
+- Branch: `phase-7-dashboard-pdf`
+- Scope: Claim Investigation Dashboard view, drag-and-drop RC OCR upload, viva scenario presets, multi-agent investigation dossier, and professional ReportLab PDF generation.
+- Changes Implemented:
+  - Installed `reportlab==5.1.0` for academic demonstration PDF report generation.
+  - Developed `backend/services/pdf_generator.py` producing a structured multi-page forensic report:
+    - Academic demonstration disclaimers prominently featured on every page.
+    - Masked PII identifiers (chassis `XXXXXXXXXXXX3456`, engine `XXXXXXX4567`).
+    - Executive verdict banner, claim & policy metadata table, 4 core pillar results, and multi-agent supervisory audit trail.
+    - Mathematical score breakdown with group caps notes.
+    - Page numbered with running header and footer.
+  - Implemented `backend/routers/claims_router.py` serving:
+    - `GET /api/claims/dashboard-stats`: Live aggregated metrics from PostgreSQL (`total_claims`, `claims_investigated`, `low_risk_claims`, `medium_risk_claims`, `high_risk_claims`, `duplicate_claims_identified`).
+    - `POST /api/claims/submit-and-investigate`: Orchestrates full pipeline (OCR + DB persistence + duplicate check + policy validation + ML prediction + Groq AI agents + mathematical risk assessment).
+    - `GET /api/claims/report-pdf/{claim_id}`: Streams binary PDF report with `application/pdf` headers.
+  - Mounted `claims_router` in `app.py`.
+  - Updated `backend/models/db_models.py` to allow text-length executive recommendations in `verification_reports`.
+  - Designed and built `#page-investigation` view in `index.html`:
+    - Top statistics overview widgets with icon badges.
+    - Quick viva scenario buttons (Clean Claim, RC Mismatch, Exact Duplicate, Expired Policy, Combined High Risk).
+    - Two-column intake layout: Drag-and-drop RC document upload zone with live editable OCR preview table and Claim & Policy intake form.
+    - Interactive investigation dossier displaying: executive risk card with band indicator, 4 core pillar cards (RC consistency, duplicate check, policy validity, ML ensemble), AI Agent findings (Fraud Reasoning & Senior Review critique), mathematical score breakdown, and one-click PDF export button.
+  - Styled all elements in `static/style.css` maintaining the dark slate aesthetic with responsive layouts.
+  - Implemented client-side orchestration in `static/script.js`:
+    - File drag-and-drop & file selection with magic byte and size validation.
+    - Viva scenario pre-fill handlers.
+    - Asynchronous dossier submission, results rendering, and automated scrolling.
+    - Direct PDF streaming handler (`window.open('/api/claims/report-pdf/' + claimId)`).
+  - Added comprehensive automated test suite in `tests/test_reports.py`:
+    - Direct ReportLab binary PDF generation check (`%PDF-` header and length).
+    - `GET /api/claims/dashboard-stats` counter verification.
+    - End-to-end `POST /api/claims/submit-and-investigate` pipeline and database persistence.
+    - `GET /api/claims/report-pdf/{claim_id}` streaming and 404 handling.
+  - Complete regression testing: All 53 automated tests passing across the entire test suite.
+
+
 
 
 

@@ -303,3 +303,4 @@ def calculate_demonstration_risk_score(evidence: Dict[str, Any]) -> RiskAssessme
         label=config.get("label", "Demonstration Investigation Risk Score – Not a Fraud Probability"),
         recommended_action=action
     )
+

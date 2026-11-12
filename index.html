@@ -22,11 +22,15 @@
         </div>
       </div>
 
-      <!-- 4 SPA Navigation Links -->
+      <!-- SPA Navigation Links -->
       <nav class="navbar">
-        <a class="nav-link active" data-tab="predict">
+        <a class="nav-link active" data-tab="investigation">
+          <span class="nav-dot dot-investigation"></span>
+          <span>Claim Investigation</span>
+        </a>
+        <a class="nav-link" data-tab="predict">
           <span class="nav-dot dot-predict"></span>
-          <span>Predict</span>
+          <span>ML Models (Predict)</span>
         </a>
         <a class="nav-link" data-tab="rf">
           <span class="nav-dot dot-rf"></span>
@@ -51,8 +55,358 @@
 
   <main class="container">
 
-    <!-- PAGE VIEW 1: PREDICT (Combined Dashboard) -->
-    <section class="page-view active" id="page-predict">
+    <!-- PAGE VIEW: CLAIM INVESTIGATION (Multi-Agent & Verification) -->
+    <section class="page-view active" id="page-investigation">
+      <div class="page-title-banner">
+        <h2>AI-Powered Insurance Claim Investigation Platform</h2>
+        <p>Comprehensive multi-agent investigation system combining RC document OCR, PostgreSQL historical duplicate detection, policy validation, machine learning ensemble models, and supervisory AI review.</p>
+      </div>
+
+      <!-- Dashboard Statistics Bar -->
+      <div class="stats-overview-grid">
+        <div class="stat-card-widget">
+          <div class="stat-icon-wrap icon-total">📊</div>
+          <div class="stat-meta">
+            <span class="stat-label">Total Claims</span>
+            <span class="stat-val" id="stat-total-claims">253</span>
+          </div>
+        </div>
+        <div class="stat-card-widget">
+          <div class="stat-icon-wrap icon-investigated">🔍</div>
+          <div class="stat-meta">
+            <span class="stat-label">Investigated</span>
+            <span class="stat-val" id="stat-investigated-claims">0</span>
+          </div>
+        </div>
+        <div class="stat-card-widget">
+          <div class="stat-icon-wrap icon-low">✅</div>
+          <div class="stat-meta">
+            <span class="stat-label">Low Risk</span>
+            <span class="stat-val" id="stat-low-claims">0</span>
+          </div>
+        </div>
+        <div class="stat-card-widget">
+          <div class="stat-icon-wrap icon-med">⚠️</div>
+          <div class="stat-meta">
+            <span class="stat-label">Medium Risk</span>
+            <span class="stat-val" id="stat-med-claims">0</span>
+          </div>
+        </div>
+        <div class="stat-card-widget">
+          <div class="stat-icon-wrap icon-high">🚨</div>
+          <div class="stat-meta">
+            <span class="stat-label">High Risk</span>
+            <span class="stat-val" id="stat-high-claims">0</span>
+          </div>
+        </div>
+        <div class="stat-card-widget">
+          <div class="stat-icon-wrap icon-dup">📑</div>
+          <div class="stat-meta">
+            <span class="stat-label">Duplicates Identified</span>
+            <span class="stat-val" id="stat-dup-claims">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Demo Scenarios Bar for Faculty Viva -->
+      <div class="sample-bar">
+        <div class="sample-title">🎓 Viva Demo Scenarios:</div>
+        <div class="sample-buttons">
+          <button type="button" class="btn btn-scenario" id="demo-clean-claim">1. Clean Claim (Low)</button>
+          <button type="button" class="btn btn-scenario" id="demo-rc-mismatch">2. RC Mismatch (Fake Doc)</button>
+          <button type="button" class="btn btn-scenario" id="demo-exact-dup">3. Exact Duplicate (History)</button>
+          <button type="button" class="btn btn-scenario" id="demo-expired-policy">4. Expired Policy</button>
+          <button type="button" class="btn btn-scenario btn-sample-fraud" id="demo-high-risk">5. Combined High Risk</button>
+        </div>
+      </div>
+
+      <!-- Main Investigation Intake Form & Document Upload -->
+      <div class="investigation-intake-grid">
+        <!-- Left Column: RC Document Upload & OCR Extraction -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>📑 1. Vehicle RC Document (Upload & OCR)</h3>
+            <span class="badge badge-neutral" id="ocr-badge">Waiting Upload</span>
+          </div>
+
+          <div class="dropzone-box" id="rc-dropzone">
+            <input type="file" id="rc-file-input" accept=".pdf,.png,.jpg,.jpeg" style="display:none;" />
+            <div class="dropzone-content">
+              <div class="dropzone-icon">📁</div>
+              <p><b>Click or Drag & Drop Vehicle RC Document</b></p>
+              <span class="dropzone-hint">Supports PDF, PNG, JPG (Max 5MB)</span>
+            </div>
+          </div>
+
+          <div class="ocr-preview-wrap" id="ocr-preview-wrap" style="display:none;">
+            <div class="ocr-meta-bar">
+              <span>Extracted Fields (<span id="ocr-conf-val">95%</span> Confidence)</span>
+              <span class="badge badge-info" id="ocr-hash-display">SHA-256 Validated</span>
+            </div>
+            <div class="ocr-fields-grid">
+              <div class="field-item">
+                <label>RC Registration No</label>
+                <input type="text" id="ocr-reg-no" class="form-control" />
+              </div>
+              <div class="field-item">
+                <label>Registered Owner</label>
+                <input type="text" id="ocr-owner-name" class="form-control" />
+              </div>
+              <div class="field-item">
+                <label>Manufacturer (Make)</label>
+                <input type="text" id="ocr-make" class="form-control" />
+              </div>
+              <div class="field-item">
+                <label>Vehicle Model</label>
+                <input type="text" id="ocr-model" class="form-control" />
+              </div>
+              <div class="field-item">
+                <label>Vehicle Class</label>
+                <input type="text" id="ocr-class" class="form-control" />
+              </div>
+              <div class="field-item">
+                <label>Fuel Type</label>
+                <input type="text" id="ocr-fuel" class="form-control" />
+              </div>
+              <div class="field-item">
+                <label>Chassis No (Masked)</label>
+                <input type="text" id="ocr-chassis" class="form-control" readonly />
+              </div>
+              <div class="field-item">
+                <label>Engine No (Masked)</label>
+                <input type="text" id="ocr-engine" class="form-control" readonly />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Claim Submission & Coverage Form -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>📝 2. Insurance Claim & Policy Details</h3>
+            <span class="badge badge-info">Claim Form</span>
+          </div>
+
+          <form id="investigation-form" class="claim-intake-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Policy Number</label>
+                <input type="text" id="intake-policy-no" class="form-control" value="POL-2024-992144" required />
+              </div>
+              <div class="form-group">
+                <label>Claimant Registration No</label>
+                <input type="text" id="intake-reg-no" class="form-control" value="DL04AB1001" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Claimant / Owner Name</label>
+                <input type="text" id="intake-owner-name" class="form-control" value="Rajesh Kumar" required />
+              </div>
+              <div class="form-group">
+                <label>Claim Amount (INR ₹)</label>
+                <input type="number" id="intake-amount" class="form-control" value="45000" required />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Policy Start Date</label>
+                <input type="date" id="intake-start-date" class="form-control" value="2024-01-01" required />
+              </div>
+              <div class="form-group">
+                <label>Policy Expiry Date</label>
+                <input type="date" id="intake-expiry-date" class="form-control" value="2024-12-31" required />
+              </div>
+              <div class="form-group">
+                <label>Accident Date</label>
+                <input type="date" id="intake-accident-date" class="form-control" value="2024-03-15" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Claim Category</label>
+                <select id="intake-category" class="form-control">
+                  <option value="Own Damage">Own Damage</option>
+                  <option value="Third Party Collision">Third Party Collision</option>
+                  <option value="Bumper & Dent" selected>Bumper & Dent</option>
+                  <option value="Total Loss">Total Loss</option>
+                  <option value="Glass & Windshield">Glass & Windshield</option>
+                  <option value="Theft">Theft</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Repair Workshop Details</label>
+                <input type="text" id="intake-repair-shop" class="form-control" value="Apex Auto Care Workshop" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Claim Narrative / Incident Description</label>
+              <textarea id="intake-description" class="form-control" rows="2">Front bumper and left headlight damaged during slow parking maneuver.</textarea>
+            </div>
+
+            <div class="action-btn-row">
+              <button type="submit" class="btn btn-primary-action" id="btn-run-investigation">
+                🚀 Run Complete Multi-Agent Investigation Dossier
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- INVESTIGATION DOSSIER RESULTS SECTION (Populated on Submit) -->
+      <div id="investigation-results-dossier" style="display:none; margin-top:28px;">
+        <!-- Executive Verdict Banner -->
+        <div class="dossier-verdict-card" id="verdict-banner-card">
+          <div class="verdict-meta">
+            <span class="badge" id="dossier-risk-badge">HIGH RISK</span>
+            <h2 id="dossier-claim-id-title">Claim Dossier: CLM-2026-1001</h2>
+            <p id="dossier-action-recommendation">Comprehensive investigation required before settlement.</p>
+            <span class="demonstration-notice-pill">Demonstration Investigation Risk Score – Not a Fraud Probability</span>
+          </div>
+          <div class="verdict-score-box">
+            <span class="score-title">Investigation Risk Score</span>
+            <span class="score-number" id="dossier-score-val">75<small>/100</small></span>
+            <span class="score-scale" id="dossier-score-band">Category: HIGH</span>
+          </div>
+        </div>
+
+        <!-- 4 Core Pillars Grid -->
+        <div class="investigation-pillars-grid">
+          <!-- Pillar 1: RC Verification -->
+          <div class="pillar-card">
+            <div class="pillar-header">
+              <h4>1. RC Document Consistency</h4>
+              <span class="badge" id="card-rc-badge">MATCHED</span>
+            </div>
+            <div class="pillar-body">
+              <p id="card-rc-summary">All vehicle attributes match extracted RC document.</p>
+              <table class="table-compact" id="table-rc-comparisons">
+                <thead>
+                  <tr><th>Field</th><th>Claim Input</th><th>RC Extracted</th><th>Status</th></tr>
+                </thead>
+                <tbody id="tbody-rc-comparisons"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Duplicate Detection -->
+          <div class="pillar-card">
+            <div class="pillar-header">
+              <h4>2. Historical Duplicate Check</h4>
+              <span class="badge" id="card-dup-badge">NO_MATCH</span>
+            </div>
+            <div class="pillar-body">
+              <p id="card-dup-summary">No duplicate claims found in historical database.</p>
+              <div id="card-dup-details" class="sub-alert-box"></div>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Policy Validation -->
+          <div class="pillar-card">
+            <div class="pillar-header">
+              <h4>3. Policy Coverage Validity</h4>
+              <span class="badge" id="card-pol-badge">ACTIVE</span>
+            </div>
+            <div class="pillar-body">
+              <p id="card-pol-summary">Loss occurred within active policy period.</p>
+              <div id="card-pol-dates" class="sub-alert-box"></div>
+            </div>
+          </div>
+
+          <!-- Pillar 4: ML Stacking Ensemble -->
+          <div class="pillar-card">
+            <div class="pillar-header">
+              <h4>4. ML Stacking Meta-Learner</h4>
+              <span class="badge" id="card-ml-badge">Low Risk</span>
+            </div>
+            <div class="pillar-body">
+              <p id="card-ml-summary">Meta-Learner probability: 14% (High-confidence Legit).</p>
+              <div class="mini-ml-bars">
+                <div class="mini-bar-row"><span>Random Forest:</span><span id="ml-bar-rf">12%</span></div>
+                <div class="mini-bar-row"><span>XGBoost:</span><span id="ml-bar-xgb">15%</span></div>
+                <div class="mini-bar-row"><span>Isolation Forest:</span><span id="ml-bar-iso">18%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Agent AI Investigation Findings -->
+        <div class="agents-dossier-grid">
+          <!-- Agent 1: Fraud Reasoning Agent -->
+          <div class="agent-card">
+            <div class="agent-card-header">
+              <div class="agent-avatar">🤖</div>
+              <div>
+                <h4>Fraud Reasoning Agent</h4>
+                <span>Multi-Source Evidence Synthesizer</span>
+              </div>
+            </div>
+            <div class="agent-card-body">
+              <p><b>Investigation Summary:</b></p>
+              <p id="agent-reasoning-summary" class="agent-text-block"></p>
+              <p><b>Suspicious Indicators Identified:</b></p>
+              <ul id="agent-reasoning-indicators" class="agent-bullets"></ul>
+              <p><b>Recommended Next Action:</b></p>
+              <div id="agent-reasoning-action" class="agent-recommendation-box"></div>
+            </div>
+          </div>
+
+          <!-- Agent 2: Senior Claims Reviewer -->
+          <div class="agent-card">
+            <div class="agent-card-header">
+              <div class="agent-avatar">⚖️</div>
+              <div>
+                <h4>Senior Investigation Review Officer</h4>
+                <span>Independent Supervisory Reviewer</span>
+              </div>
+              <span class="badge" id="senior-review-badge">APPROVED</span>
+            </div>
+            <div class="agent-card-body">
+              <p><b>Supervisory Critique & Review Synthesis:</b></p>
+              <p id="agent-senior-summary" class="agent-text-block"></p>
+              <p><b>Supervisory Observations & Checks:</b></p>
+              <ul id="agent-senior-observations" class="agent-bullets"></ul>
+              <div id="agent-senior-hallucination-box" style="display:none;" class="sub-alert-box alert-warning"></div>
+              <p><b>Executive Recommendation:</b></p>
+              <div id="agent-senior-instruction" class="agent-recommendation-box highlight"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk Score Breakdown Table -->
+        <div class="panel-card" style="margin-top:20px;">
+          <div class="panel-header">
+            <h3>🧮 Mathematical Risk Score Breakdown (Anti-Overlap Deduplicated)</h3>
+            <span class="badge badge-info" id="weight-version-badge">Weight Matrix v1.0.0</span>
+          </div>
+          <table class="table-compact" id="table-score-breakdown">
+            <thead>
+              <tr><th>Triggered Indicator</th><th>Evaluation Group</th><th>Weight</th><th>Explanation</th></tr>
+            </thead>
+            <tbody id="tbody-score-breakdown"></tbody>
+          </table>
+          <div id="caps-applied-notes" class="caps-notes-bar"></div>
+        </div>
+
+        <!-- PDF Export Bar -->
+        <div class="pdf-export-bar">
+          <div class="pdf-info">
+            <h4>📄 Official PDF Investigation Report Ready</h4>
+            <p>Download complete academic demonstration dossier with masked PII, forensic tables, and agent audit trails.</p>
+          </div>
+          <button type="button" class="btn btn-download-pdf" id="btn-download-pdf">
+            📥 Download Investigation Report (PDF)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE VIEW 2: PREDICT (Existing ML Models View) -->
+    <section class="page-view" id="page-predict">
       <!-- Hero / Intro -->
       <div class="page-title-banner">
         <h2>Claim Risk Evaluation Engine</h2>
