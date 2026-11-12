@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "name": "FraudFusion Demonstration Risk Scoring Matrix",
+  "label": "Demonstration Investigation Risk Score – Not a Fraud Probability",
+  "base_weights": {
+    "exact_duplicate_claim": 35.0,
+    "rc_registration_mismatch": 30.0,
+    "policy_inactive": 25.0,
+    "multiple_rc_mismatches": 20.0,
+    "potential_duplicate_similarity": 15.0,
+    "ml_high_confidence_fraud": 20.0,
+    "ml_moderate_fraud_risk": 10.0,
+    "inceptional_or_pre_expiry_flag": 10.0,
+    "rc_partial_match": 10.0,
+    "missing_critical_information": 5.0
+  },
+  "caps": {
+    "duplicate_group_cap": 35.0,
+    "rc_verification_group_cap": 35.0,
+    "policy_group_cap": 25.0,
+    "ml_group_cap": 20.0,
+    "overall_score_cap": 100.0
+  },
+  "risk_bands": {
+    "LOW": {"min": 0.0, "max": 24.99},
+    "MEDIUM": {"min": 25.0, "max": 49.99},
+    "HIGH": {"min": 50.0, "max": 100.0}
+  }
+}

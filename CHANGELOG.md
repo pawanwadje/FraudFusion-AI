@@ -88,6 +88,26 @@
   - Mounted `agent_router` in `app.py`.
   - Added comprehensive unit tests in `tests/test_agents.py` (7 tests covering sanitization, deterministic fallbacks, hallucination detection, repeat claim distinction, live multi-agent execution, and API endpoints).
 
+## [Phase 6] - Explainable Risk Assessment Engine
+- Date: 2026-11-12
+- Branch: `phase-6-risk-assessment`
+- Scope: Transparent Python mathematical scoring, configurable JSON weights, anti-overlap deduplication caps, score breakdown, and REST API.
+- Changes Implemented:
+  - Created versioned configuration file `backend/risk_weights.json` (v1.0.0) defining base indicator weights, group caps, and risk bands.
+  - Developed pure Python deterministic mathematical scorer in `backend/services/risk_scorer.py` (strictly zero LLM calculation or alteration of scores).
+  - Enforced anti-overlap rules preventing double-counting of related evidence:
+    - RC Verification group capped at 35.0 (registration mismatch + multiple mismatches do not compound to 50).
+    - Duplicate Evidence group capped at 35.0 (exact duplicate takes precedence over potential duplicate).
+    - Repeat vehicle claims with distinct accident dates add zero duplicate penalty.
+    - Policy group capped at 25.0.
+    - ML group capped at 20.0.
+    - Overall score capped at 100.0.
+  - Implemented 3-tier risk classification: `LOW` (0–24.99), `MEDIUM` (25–49.99), and `HIGH` (50–100.0).
+  - Attached mandatory disclosure: *"Demonstration Investigation Risk Score – Not a Fraud Probability"*.
+  - Added endpoint `POST /api/investigation/calculate-risk` in `backend/routers/investigation_router.py`.
+  - Added comprehensive unit tests in `tests/test_risk_scorer.py` (7 tests covering config loading, risk bands, anti-overlap caps, repeat claim zero-penalty, and HTTP API).
+
+
 
 
 

@@ -119,6 +119,23 @@ class MultiAgentInvestigationResult(BaseModel):
     fraud_reasoning: FraudReasoningResult
     senior_review: SeniorReviewResult
 
+class RiskIndicatorItem(BaseModel):
+    indicator: str
+    group: str
+    weight: float
+    applied_weight: float
+    reason: str
+
+class RiskAssessmentResult(BaseModel):
+    final_score: float = Field(default=0.0, ge=0.0, le=100.0)
+    raw_score: float = Field(default=0.0)
+    risk_category: str  # LOW, MEDIUM, HIGH
+    applied_caps: List[str] = []
+    score_breakdown: List[RiskIndicatorItem] = []
+    weight_version: str = "1.0.0"
+    label: str = "Demonstration Investigation Risk Score – Not a Fraud Probability"
+    recommended_action: str
+
 class ClaimSubmissionRequest(BaseModel):
     policy_number: str
     registration_number: str
