@@ -24,3 +24,4 @@ async def extract_rc_endpoint(file: UploadFile = File(...)):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"OCR Extraction failure: {str(e)}")
+

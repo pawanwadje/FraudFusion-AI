@@ -130,3 +130,4 @@ def test_ocr_api_endpoint_unsupported_file():
     )
     assert response.status_code == 400
     assert "Unsupported or invalid file format" in response.json()["detail"]
+

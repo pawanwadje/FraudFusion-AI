@@ -37,6 +37,32 @@ class RCExtractionResult(BaseModel):
     raw_text_preview: str = ""
     is_manual_review_needed: bool = False
 
+class FieldComparisonDetail(BaseModel):
+    field_name: str
+    claim_value: Optional[str] = None
+    rc_value: Optional[str] = None
+    status: str  # MATCH, PARTIAL_MATCH, MISMATCH, MISSING_IN_CLAIM, MISSING_IN_RC
+    similarity: float = Field(default=0.0, ge=0.0, le=1.0)
+    explanation: str
+
+class RCVerificationResult(BaseModel):
+    overall_status: str  # MATCHED, PARTIALLY_MATCHED, MISMATCH_FOUND, INSUFFICIENT_DATA, MANUAL_REVIEW_REQUIRED
+    match_score: float = Field(default=0.0, ge=0.0, le=100.0)
+    field_comparisons: Dict[str, FieldComparisonDetail] = {}
+    matching_fields: List[str] = []
+    mismatching_fields: List[str] = []
+    missing_fields: List[str] = []
+    discrepancies_summary: str
+    recommendation: str
+    disclaimer: str = (
+        "Demonstration consistency check only. Findings do not constitute official government "
+        "vehicle registration authentication or an insurance claim rejection decision."
+    )
+
+class RCVerificationRequest(BaseModel):
+    claim_data: Dict[str, Any]
+    rc_data: Dict[str, Any]
+
 class ClaimSubmissionRequest(BaseModel):
     policy_number: str
     registration_number: str

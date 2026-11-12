@@ -45,4 +45,19 @@
   - Generated synthetic RC test fixtures (`sample_rc_valid.pdf`, `sample_rc_valid.png`, `sample_rc_mismatch.pdf`, `sample_rc_missing.pdf`) via `scripts/generate_test_rc_fixtures.py`.
   - Added comprehensive unit tests in `tests/test_ocr.py` (magic bytes, size limits, masking, normalization, valid extraction, missing fields, API upload, error handling).
 
+## [Phase 3] - RC Verification Agent
+- Date: 2026-11-12
+- Branch: `phase-3-rc-verification`
+- Scope: Deterministic comparison engine, Indian name fuzzy matching, registration normalization, verification status classification, and REST API.
+- Changes Implemented:
+  - Developed deterministic verification engine in `backend/services/rc_verifier.py`.
+  - Implemented multi-stage Indian owner name matcher handling honorifics removal, inverted token order (`Kumar Rajesh` vs `Rajesh Kumar`), initials (`R Kumar` vs `Rajesh Kumar`), and SequenceMatcher fuzzy similarity.
+  - Implemented registration number comparison with normalized equality and OCR character confusion tolerance.
+  - Implemented vehicle manufacturer (make), model, fuel type, and vehicle class comparison matrices.
+  - Built 5-tier verification status classification: `MATCHED`, `PARTIALLY_MATCHED`, `MISMATCH_FOUND`, `INSUFFICIENT_DATA`, `MANUAL_REVIEW_REQUIRED`.
+  - Created FastAPI router in `backend/routers/rc_router.py` serving `POST /api/verification/verify-rc`.
+  - Mounted `rc_router` in `app.py` while preserving existing prediction endpoints.
+  - Added comprehensive unit tests in `tests/test_rc_verification.py` (exact match, name variations, registration mismatch, partial match, missing info, low OCR confidence, API endpoint).
+
+
 

@@ -28,7 +28,9 @@ app.add_middleware(
 
 # Modular Routers
 from backend.routers.ocr_router import router as ocr_router
+from backend.routers.rc_router import router as rc_router
 app.include_router(ocr_router)
+app.include_router(rc_router)
 
 # Global variables for models and preprocessors
 models = {}

@@ -91,3 +91,4 @@ def generate_all_fixtures():
 
 if __name__ == "__main__":
     generate_all_fixtures()
+
