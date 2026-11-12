@@ -27,3 +27,22 @@
     - `tests/test_database.py` (connection, table existence, seeding idempotency, new claim insertion, duplicate prevention).
     - `tests/test_ml_regression.py` (model artifact verification, sample claims endpoint, predict endpoint regression, model details).
   - Environment security: Updated `.gitignore` to prevent credential exposure; created `.env.example` with placeholder values.
+
+## [Phase 2] - Vehicle RC Document OCR Extraction
+- Date: 2026-11-12
+- Branch: `phase-2-rc-ocr`
+- Scope: File upload security, magic bytes validation, PyMuPDF text layer parsing, Tesseract image OCR fallback, Indian RC normalization, sensitive data masking.
+- Changes Implemented:
+  - Built content-based file validation via magic bytes (`%PDF-`, `\x89PNG`, `\xff\xd8`) with 5 MB file size and 3-page PDF limits.
+  - Implemented SHA-256 document hashing for tamper detection and duplicate matching.
+  - Developed deterministic parser in `backend/services/ocr_service.py` targeting all 12 RC fields: registration number, owner name, make, model, vehicle class, fuel type, registration date, validity date, colour, chassis number, engine number, and hypothecation.
+  - Built Indian vehicle registration normalizer resolving OCR character confusions (e.g., `O`/`Q` -> `0`, `I`/`L` -> `1`).
+  - Added multi-format date parser handling `DD/MM/YYYY`, `DD-MM-YYYY`, `DD MMM YYYY`, and `YYYY-MM-DD`.
+  - Enforced sensitive data masking for chassis and engine numbers (`XXXXXXXXXXXX3456`, `XXXXXXX4567`).
+  - Implemented per-field confidence scoring and missing field detection.
+  - Created FastAPI router in `backend/routers/ocr_router.py` serving `POST /api/ocr/extract-rc`.
+  - Mounted `ocr_router` in `app.py` while leaving all existing ML endpoints untouched.
+  - Generated synthetic RC test fixtures (`sample_rc_valid.pdf`, `sample_rc_valid.png`, `sample_rc_mismatch.pdf`, `sample_rc_missing.pdf`) via `scripts/generate_test_rc_fixtures.py`.
+  - Added comprehensive unit tests in `tests/test_ocr.py` (magic bytes, size limits, masking, normalization, valid extraction, missing fields, API upload, error handling).
+
+

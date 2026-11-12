@@ -46,3 +46,4 @@ class Settings:
         return get_direct_db_url(self._RAW_DATABASE_URL, self._RAW_DATABASE_URL_DIRECT)
 
 settings = Settings()
+

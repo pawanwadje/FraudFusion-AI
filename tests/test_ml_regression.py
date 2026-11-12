@@ -60,3 +60,4 @@ def test_model_details_endpoint():
         assert "name" in data
         assert "hyperparameters" in data
         assert "training_details" in data
+

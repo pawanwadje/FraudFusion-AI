@@ -1,0 +1,58 @@
+from typing import Dict, List, Optional, Any
+from datetime import date
+from pydantic import BaseModel, Field
+
+class RCOCRFieldDetail(BaseModel):
+    value: Optional[str] = None
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    is_missing: bool = False
+
+class RCExtractionResult(BaseModel):
+    document_hash: str
+    file_name: str
+    file_type: str
+    page_count: int = 1
+    overall_confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    
+    # Target 12 Fields
+    registration_number: Optional[str] = None
+    owner_name: Optional[str] = None
+    vehicle_make: Optional[str] = None
+    vehicle_model: Optional[str] = None
+    vehicle_class: Optional[str] = None
+    fuel_type: Optional[str] = None
+    registration_date: Optional[str] = None
+    validity_date: Optional[str] = None
+    vehicle_color: Optional[str] = None
+    chassis_number_masked: Optional[str] = None
+    engine_number_masked: Optional[str] = None
+    hypothecation: Optional[str] = None
+    
+    # Internal unmasked (retained securely for exact hashing/matching, never exposed to client)
+    chassis_number_raw: Optional[str] = None
+    engine_number_raw: Optional[str] = None
+
+    field_confidences: Dict[str, float] = {}
+    missing_fields: List[str] = []
+    raw_text_preview: str = ""
+    is_manual_review_needed: bool = False
+
+class ClaimSubmissionRequest(BaseModel):
+    policy_number: str
+    registration_number: str
+    owner_name: str
+    vehicle_make: str
+    vehicle_model: str
+    vehicle_class: Optional[str] = "Motor Car (LMV)"
+    fuel_type: Optional[str] = "Petrol"
+    policy_start_date: str  # YYYY-MM-DD
+    policy_expiry_date: str # YYYY-MM-DD
+    accident_date: str      # YYYY-MM-DD
+    claim_amount: float
+    claim_category: str
+    repair_shop_name: Optional[str] = None
+    claim_description: Optional[str] = None
+    rc_document_hash: Optional[str] = None
+    
+    # Raw 31 ML features (if user submitted from UI or preset)
+    raw_ml_features: Optional[Dict[str, Any]] = None
