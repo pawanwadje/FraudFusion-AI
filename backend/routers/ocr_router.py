@@ -4,7 +4,7 @@ from backend.models.schemas import RCExtractionResult
 
 router = APIRouter(prefix="/api/ocr", tags=["OCR & Document Extraction"])
 
-@router.post("/extract-rc", response_model=RCExtractionResult)
+@router.post("/extract-rc")
 async def extract_rc_endpoint(file: UploadFile = File(...)):
     """
     Accepts an uploaded vehicle Registration Certificate (RC) document (PDF, PNG, JPG/JPEG).
@@ -17,15 +17,15 @@ async def extract_rc_endpoint(file: UploadFile = File(...)):
             raise HTTPException(status_code=400, detail="Uploaded file is empty.")
             
         result = process_rc_document(contents, file.filename or "unknown_rc_document")
-        res_dict = result.model_dump()
-        res_dict["chassis_number"] = result.chassis_number_masked
-        res_dict["engine_number"] = result.engine_number_masked
-        res_dict["sha256_hash"] = result.document_hash
-        extracted = result.model_dump()
-        extracted["chassis_number"] = result.chassis_number_masked
-        extracted["engine_number"] = result.engine_number_masked
-        res_dict["extracted_data"] = extracted
-        return res_dict
+        result.chassis_number = result.chassis_number_masked
+        result.engine_number = result.engine_number_masked
+        result.sha256_hash = result.document_hash
+        
+        extracted_copy = result.model_dump()
+        extracted_copy["chassis_number"] = result.chassis_number_masked
+        extracted_copy["engine_number"] = result.engine_number_masked
+        result.extracted_data = extracted_copy
+        return result
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:

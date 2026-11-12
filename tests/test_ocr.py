@@ -131,3 +131,32 @@ def test_ocr_api_endpoint_unsupported_file():
     assert response.status_code == 400
     assert "Unsupported or invalid file format" in response.json()["detail"]
 
+def test_valid_png_image_extraction():
+    """Verify image OCR extraction on sample_rc_valid.png."""
+    png_path = os.path.join(FIXTURES_DIR, "sample_rc_valid.png")
+    with open(png_path, "rb") as f:
+        png_bytes = f.read()
+
+    result = process_rc_document(png_bytes, "sample_rc_valid.png")
+    assert result.registration_number == "DL04AB1001"
+    assert result.owner_name == "Rajesh Kumar"
+    assert result.vehicle_make.lower() == "honda"
+    assert result.vehicle_model.lower() == "city"
+    assert result.chassis_number_masked.endswith("3456")
+    assert result.engine_number_masked.endswith("4567")
+
+def test_ocr_api_endpoint_png_upload():
+    """Verify FastAPI /api/ocr/extract-rc endpoint with PNG image upload."""
+    png_path = os.path.join(FIXTURES_DIR, "sample_rc_valid.png")
+    with open(png_path, "rb") as f:
+        response = client.post(
+            "/api/ocr/extract-rc",
+            files={"file": ("sample_rc_valid.png", f, "image/png")}
+        )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["registration_number"] == "DL04AB1001"
+    assert data["owner_name"] == "Rajesh Kumar"
+    assert "extracted_data" in data
+    assert data["extracted_data"]["registration_number"] == "DL04AB1001"
+

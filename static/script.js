@@ -545,16 +545,17 @@ async function handleRcUpload(file) {
     }
 
     const data = await res.json();
-    populateOcrFields(data.extracted_data);
+    const extracted = data.extracted_data || data;
+    populateOcrFields(extracted);
 
     // Auto-update intake form if claimant fields match or empty
     const elIntakeReg = document.getElementById('intake-reg-no');
     const elIntakeOwner = document.getElementById('intake-owner-name');
-    if (elIntakeReg && data.extracted_data.registration_number) {
-      elIntakeReg.value = data.extracted_data.registration_number;
+    if (elIntakeReg && extracted.registration_number) {
+      elIntakeReg.value = extracted.registration_number;
     }
-    if (elIntakeOwner && data.extracted_data.owner_name) {
-      elIntakeOwner.value = data.extracted_data.owner_name;
+    if (elIntakeOwner && extracted.owner_name) {
+      elIntakeOwner.value = extracted.owner_name;
     }
 
     const ocrBadge = document.getElementById('ocr-badge');
@@ -565,7 +566,8 @@ async function handleRcUpload(file) {
 
     const ocrHash = document.getElementById('ocr-hash-display');
     if (ocrHash) {
-      ocrHash.textContent = 'Hash: ' + (data.sha256_hash ? data.sha256_hash.substring(0, 10) + '...' : 'Verified');
+      const hashVal = data.sha256_hash || data.document_hash || '';
+      ocrHash.textContent = 'Hash: ' + (hashVal ? hashVal.substring(0, 10) + '...' : 'Verified');
     }
   } catch (err) {
     console.error('Failed to upload and parse RC file:', err);

@@ -8,6 +8,12 @@ import pymupdf  # PyMuPDF
 from PIL import Image
 
 try:
+    from rapidocr_onnxruntime import RapidOCR
+    rapid_ocr_engine = RapidOCR()
+except Exception:
+    rapid_ocr_engine = None
+
+try:
     import pytesseract
 except ImportError:
     pytesseract = None
@@ -130,19 +136,36 @@ def extract_text_from_pdf(file_bytes: bytes) -> Tuple[str, int]:
     return "\n".join(full_text), page_count
 
 def extract_text_from_image(file_bytes: bytes) -> str:
-    """Extract text from image using pytesseract if available, or return empty string."""
-    if not pytesseract:
-        logger.warning("pytesseract is not installed; skipping image OCR.")
-        return ""
-    try:
-        img = Image.open(io.BytesIO(file_bytes))
-        # Convert to grayscale for better OCR contrast
-        img_gray = img.convert("L")
-        text = pytesseract.image_to_string(img_gray, timeout=5)
-        return text
-    except Exception as e:
-        logger.warning(f"Image OCR execution failed or timed out: {str(e)}")
-        return ""
+    """Extract text from image using RapidOCR (PaddleOCR), with pytesseract fallback."""
+    # 1. Primary: RapidOCR (PaddleOCR ONNX - self-contained, no external system binaries needed)
+    if rapid_ocr_engine is not None:
+        try:
+            img = Image.open(io.BytesIO(file_bytes))
+            if img.mode != "RGB":
+                img = img.convert("RGB")
+            import numpy as np
+            img_np = np.array(img)
+            result, _ = rapid_ocr_engine(img_np)
+            if result:
+                lines = [str(line_info[1]) for line_info in result if line_info and len(line_info) > 1]
+                if lines:
+                    return "\n".join(lines)
+        except Exception as e:
+            logger.warning(f"RapidOCR extraction failed: {str(e)}")
+
+    # 2. Secondary fallback: pytesseract
+    if pytesseract:
+        try:
+            img = Image.open(io.BytesIO(file_bytes))
+            img_gray = img.convert("L")
+            text = pytesseract.image_to_string(img_gray, timeout=5)
+            if text and text.strip():
+                return text
+        except Exception as e:
+            logger.warning(f"pytesseract extraction failed or timed out: {str(e)}")
+
+    logger.warning("No OCR engine available or no text could be recognized from the image.")
+    return ""
 
 def parse_rc_fields(raw_text: str) -> Dict[str, Any]:
     """

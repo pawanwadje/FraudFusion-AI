@@ -32,6 +32,12 @@ class RCExtractionResult(BaseModel):
     chassis_number_raw: Optional[str] = None
     engine_number_raw: Optional[str] = None
 
+    # Compatibility Aliases for UI & External Callers
+    chassis_number: Optional[str] = None
+    engine_number: Optional[str] = None
+    sha256_hash: Optional[str] = None
+    extracted_data: Optional[Dict[str, Any]] = None
+
     field_confidences: Dict[str, float] = {}
     missing_fields: List[str] = []
     raw_text_preview: str = ""
