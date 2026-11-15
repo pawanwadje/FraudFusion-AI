@@ -311,7 +311,7 @@ Navigate to `http://127.0.0.1:5000` in your web browser.
 
 ## 🧪 Comprehensive Automated Testing
 
-Run the full pytest suite (53 tests covering all tiers):
+Run the full pytest suite (55 tests covering all tiers):
 ```powershell
 python -m pytest tests/ -v
 ```
@@ -319,12 +319,18 @@ python -m pytest tests/ -v
 ### Test Coverage Breakdown
 - `tests/test_ml_regression.py`: Artifact integrity, sample endpoints, predict regression, model details (4 tests).
 - `tests/test_database.py`: Connection, table existence, seeding idempotency, duplicate prevention (4 tests).
-- `tests/test_ocr.py`: Magic bytes, file size limits, PII masking, Indian RTO plate normalization, date parsing, valid/invalid extractions (9 tests).
+- `tests/test_ocr.py`: Magic bytes, file size limits, PII masking, Indian RTO plate normalization, date parsing, RapidOCR/PaddleOCR image extractions, valid/invalid extractions (11 tests).
 - `tests/test_rc_verification.py`: Exact match, fuzzy name matching, token inversion, initials, mismatch handling, manual review triggers (7 tests).
 - `tests/test_duplicate_policy.py`: Exact duplicate, repeat claim distinction, potential duplicates, policy states, inceptional/pre-expiry flags (10 tests).
 - `tests/test_agents.py`: Prompt sanitization, deterministic fallbacks, hallucination checks, repeat claim recognition, live agent calls (7 tests).
 - `tests/test_risk_scorer.py`: Weight matrix loading, risk bands, anti-overlap caps, repeat claim zero-penalty, HTTP endpoint (8 tests).
 - `tests/test_reports.py`: Binary PDF generation, dashboard stats, end-to-end dossier submission, PDF download streaming (4 tests).
+
+### Live 12-Feature System Verification
+Run the live integration suite against the running server (`http://127.0.0.1:5000`):
+```powershell
+python scripts/verify_live_system.py
+```
 
 ---
 

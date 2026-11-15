@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional, Any
 from datetime import date
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 class RCOCRFieldDetail(BaseModel):
     value: Optional[str] = None
@@ -132,16 +132,47 @@ class RiskIndicatorItem(BaseModel):
     weight: float
     applied_weight: float
     reason: str
+    
+    # UI Aliases
+    indicator_name: Optional[str] = None
+    evaluation_group: Optional[str] = None
+    score_awarded: Optional[float] = None
+    description: Optional[str] = None
+
+    @model_validator(mode="after")
+    def populate_indicator_aliases(self):
+        if not self.indicator_name:
+            self.indicator_name = self.indicator
+        if not self.evaluation_group:
+            self.evaluation_group = self.group
+        if self.score_awarded is None:
+            self.score_awarded = self.applied_weight
+        if not self.description:
+            self.description = self.reason
+        return self
 
 class RiskAssessmentResult(BaseModel):
     final_score: float = Field(default=0.0, ge=0.0, le=100.0)
     raw_score: float = Field(default=0.0)
     risk_category: str  # LOW, MEDIUM, HIGH
     applied_caps: List[str] = []
+    caps_applied: List[str] = []
     score_breakdown: List[RiskIndicatorItem] = []
     weight_version: str = "1.0.0"
     label: str = "Demonstration Investigation Risk Score – Not a Fraud Probability"
     recommended_action: str
+    overall_risk_score: Optional[float] = None
+    risk_level: Optional[str] = None
+
+    @model_validator(mode="after")
+    def populate_risk_aliases(self):
+        if not self.caps_applied and self.applied_caps:
+            self.caps_applied = list(self.applied_caps)
+        if self.overall_risk_score is None:
+            self.overall_risk_score = self.final_score
+        if not self.risk_level:
+            self.risk_level = self.risk_category
+        return self
 
 class ClaimSubmissionRequest(BaseModel):
     policy_number: str

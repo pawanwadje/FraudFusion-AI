@@ -16,12 +16,13 @@ to systematically verify every feature of the platform:
  11. ReportLab Forensic PDF Report Streaming
 """
 
+import os
 import sys
 import uuid
 from pathlib import Path
 import httpx
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = os.environ.get("TARGET_URL", "http://127.0.0.1:5000")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 def test_feature(name, fn):

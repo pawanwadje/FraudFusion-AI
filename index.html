@@ -284,12 +284,14 @@
             </div>
             <div class="pillar-body">
               <p id="card-rc-summary">All vehicle attributes match extracted RC document.</p>
-              <table class="table-compact" id="table-rc-comparisons">
-                <thead>
-                  <tr><th>Field</th><th>Claim Input</th><th>RC Extracted</th><th>Status</th></tr>
-                </thead>
-                <tbody id="tbody-rc-comparisons"></tbody>
-              </table>
+              <div class="table-responsive-wrap">
+                <table class="table-compact" id="table-rc-comparisons">
+                  <thead>
+                    <tr><th style="width:25%;">Field</th><th style="width:28%;">Claim</th><th style="width:28%;">RC Doc</th><th style="width:19%; text-align:right;">Status</th></tr>
+                  </thead>
+                  <tbody id="tbody-rc-comparisons"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
@@ -383,12 +385,19 @@
             <h3>🧮 Mathematical Risk Score Breakdown (Anti-Overlap Deduplicated)</h3>
             <span class="badge badge-info" id="weight-version-badge">Weight Matrix v1.0.0</span>
           </div>
-          <table class="table-compact" id="table-score-breakdown">
-            <thead>
-              <tr><th>Triggered Indicator</th><th>Evaluation Group</th><th>Weight</th><th>Explanation</th></tr>
-            </thead>
-            <tbody id="tbody-score-breakdown"></tbody>
-          </table>
+          <div class="table-responsive-wrap">
+            <table class="table-compact table-breakdown" id="table-score-breakdown">
+              <thead>
+                <tr>
+                  <th style="width:28%;">Triggered Indicator</th>
+                  <th style="width:18%;">Evaluation Group</th>
+                  <th style="width:12%;">Weight</th>
+                  <th style="width:42%;">Explanation</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-score-breakdown"></tbody>
+            </table>
+          </div>
           <div id="caps-applied-notes" class="caps-notes-bar"></div>
         </div>
 
