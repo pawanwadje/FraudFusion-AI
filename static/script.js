@@ -3,6 +3,7 @@ let chartInstances = {};
 let sampleData = null;
 let currentPrediction = null;
 let loadedModelDetails = {};
+let currentMlFeatures = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Initialize SPA Tab Navigation
@@ -607,39 +608,43 @@ function setupVivaScenarios() {
 
   if (btnClean) {
     btnClean.addEventListener('click', () => {
+      const code = Math.floor(1000 + Math.random() * 9000);
       loadScenario({
-        policy_no: 'POL-2024-883100',
-        reg_no: 'DL04AB1001',
+        policy_no: `POL-2024-CLN${code}`,
+        reg_no: `DL09CA${code}`,
         owner_name: 'Rajesh Kumar',
-        amount: 32000,
+        amount: 28500,
         category: 'Bumper & Dent',
         start_date: '2024-01-01',
         expiry_date: '2024-12-31',
         accident_date: '2024-05-10',
         repair_shop: 'Speed Motors Workshop',
-        description: 'Small dent on rear bumper during reverse parking in residential lot.',
+        description: 'Minor rear bumper dent sustained during slow reverse parking in residential slot.',
         ocr: {
-          registration_number: 'DL04AB1001',
+          registration_number: `DL09CA${code}`,
           owner_name: 'Rajesh Kumar',
           vehicle_make: 'Honda',
-          vehicle_model: 'Civic',
-          vehicle_class: 'LMV',
+          vehicle_model: 'City',
+          vehicle_class: 'Motor Car (LMV)',
           fuel_type: 'Petrol',
-          chassis_number: 'XXXXXXXXXXXX1001',
-          engine_number: 'XXXXXXX1001',
+          chassis_number: `MA3EYD21S0012${code}`,
+          engine_number: `K12M123${code}`,
           ocr_confidence: 0.98
-        }
+        },
+        sample_key: 'legit_sample'
       });
+      showToast('Loaded Scenario 1: Clean Claim (Low Risk, Zero Duplicates)');
     });
   }
 
   if (btnMismatch) {
     btnMismatch.addEventListener('click', () => {
+      const code = Math.floor(1000 + Math.random() * 9000);
       loadScenario({
-        policy_no: 'POL-2024-771200',
-        reg_no: 'DL04AB1001',
+        policy_no: `POL-2024-MIS${code}`,
+        reg_no: `DL07BC${code}`,
         owner_name: 'Rajesh Kumar',
-        amount: 85000,
+        amount: 75000,
         category: 'Total Loss',
         start_date: '2024-01-01',
         expiry_date: '2024-12-31',
@@ -651,49 +656,54 @@ function setupVivaScenarios() {
           owner_name: 'Suresh Patil',
           vehicle_make: 'Hyundai',
           vehicle_model: 'Creta',
-          vehicle_class: 'LMV',
+          vehicle_class: 'Motor Car (LMV)',
           fuel_type: 'Diesel',
           chassis_number: 'XXXXXXXXXXXX9999',
           engine_number: 'XXXXXXX9999',
           ocr_confidence: 0.95
-        }
+        },
+        sample_key: 'legit_sample'
       });
+      showToast('Loaded Scenario 2: RC Document Mismatch (Medium Risk)');
     });
   }
 
   if (btnDup) {
     btnDup.addEventListener('click', () => {
       loadScenario({
-        policy_no: 'POL-2024-100001',
-        reg_no: 'DL01AB1234',
-        owner_name: 'Ramesh Sharma',
+        policy_no: 'POL-992144',
+        reg_no: 'DL04AB1001',
+        owner_name: 'Rajesh Kumar',
         amount: 45000,
-        category: 'Collision',
+        category: 'Bumper & Dent',
         start_date: '2024-01-01',
         expiry_date: '2024-12-31',
-        accident_date: '2024-01-15',
-        repair_shop: 'Apex Auto Works',
+        accident_date: '2024-03-15',
+        repair_shop: 'Apex Auto Care Workshop',
         description: 'Front bumper collision damage matching previous claim submission.',
         ocr: {
-          registration_number: 'DL01AB1234',
-          owner_name: 'Ramesh Sharma',
+          registration_number: 'DL04AB1001',
+          owner_name: 'Rajesh Kumar',
           vehicle_make: 'Honda',
-          vehicle_model: 'City',
-          vehicle_class: 'LMV',
+          vehicle_model: 'Civic',
+          vehicle_class: 'Motor Car (LMV)',
           fuel_type: 'Petrol',
-          chassis_number: 'XXXXXXXXXXXX1234',
-          engine_number: 'XXXXXXX1234',
+          chassis_number: 'XXXXXXXXXXXX1001',
+          engine_number: 'XXXXXXX1001',
           ocr_confidence: 0.97
-        }
+        },
+        sample_key: 'fraud_sample'
       });
+      showToast('Loaded Scenario 3: Exact Duplicate Claim (High Risk Anchor)');
     });
   }
 
   if (btnExpired) {
     btnExpired.addEventListener('click', () => {
+      const code = Math.floor(1000 + Math.random() * 9000);
       loadScenario({
-        policy_no: 'POL-2023-441099',
-        reg_no: 'KA05MN5566',
+        policy_no: `POL-2023-EXP${code}`,
+        reg_no: `KA05MN${code}`,
         owner_name: 'Priya Nair',
         amount: 62000,
         category: 'Third Party Collision',
@@ -703,17 +713,19 @@ function setupVivaScenarios() {
         repair_shop: 'Metro Car Clinic',
         description: 'Side door impact collision occurring after policy lapsed.',
         ocr: {
-          registration_number: 'KA05MN5566',
+          registration_number: `KA05MN${code}`,
           owner_name: 'Priya Nair',
           vehicle_make: 'Maruti Suzuki',
           vehicle_model: 'Swift',
-          vehicle_class: 'LMV',
+          vehicle_class: 'Motor Car (LMV)',
           fuel_type: 'Petrol',
           chassis_number: 'XXXXXXXXXXXX5566',
           engine_number: 'XXXXXXX5566',
           ocr_confidence: 0.96
-        }
+        },
+        sample_key: 'legit_sample'
       });
+      showToast('Loaded Scenario 4: Expired Policy (Coverage Lapsed)');
     });
   }
 
@@ -726,7 +738,7 @@ function setupVivaScenarios() {
         amount: 195000,
         category: 'Total Loss',
         start_date: '2024-01-01',
-        expiry_date: '2024-01-05',
+        expiry_date: '2024-12-31',
         accident_date: '2024-01-03',
         repair_shop: 'Highway Fast Track Repairs',
         description: 'Severe total loss crash claiming full policy valuation 2 days after inception with mismatched RC document.',
@@ -740,8 +752,30 @@ function setupVivaScenarios() {
           chassis_number: 'XXXXXXXXXXXX9999',
           engine_number: 'XXXXXXX9999',
           ocr_confidence: 0.94
-        }
+        },
+        sample_key: 'fraud_sample'
       });
+      showToast('Loaded Scenario 5: Combined Multi-Signal Fraud (100/100 High Risk)');
+    });
+  }
+
+  // Bind Reset Demo Data button
+  const btnReset = document.getElementById('btn-reset-demo');
+  if (btnReset) {
+    btnReset.addEventListener('click', async () => {
+      if (!confirm('Reset demonstration database to clean baseline? This removes test submissions while keeping 253 historical claims.')) return;
+      try {
+        const res = await fetch('/api/claims/reset-demo', { method: 'POST' });
+        if (res.ok) {
+          const resData = await res.json();
+          showToast('Demonstration database reset! Cleaned ' + resData.deleted_test_claims + ' test records.');
+          loadDashboardStats();
+        } else {
+          alert('Failed to reset demo database.');
+        }
+      } catch (err) {
+        alert('Network error resetting database.');
+      }
     });
   }
 }
@@ -757,6 +791,12 @@ function loadScenario(sc) {
   setVal('intake-accident-date', sc.accident_date);
   setVal('intake-repair-shop', sc.repair_shop);
   setVal('intake-description', sc.description);
+
+  if (sc.sample_key && sampleData && sampleData[sc.sample_key]) {
+    currentMlFeatures = sampleData[sc.sample_key];
+  } else if (sampleData && sampleData.legit_sample) {
+    currentMlFeatures = sampleData.legit_sample;
+  }
 
   if (sc.ocr) {
     populateOcrFields(sc.ocr);
@@ -824,7 +864,7 @@ function setupInvestigationForm() {
         engine_number: getVal('ocr-engine'),
         ocr_confidence: 0.95
       },
-      ml_features: null
+      ml_features: currentMlFeatures || (sampleData ? sampleData.legit_sample : null)
     };
 
     showLoading(true, 'Synthesizing RC OCR, Duplicate Cross-Check, Policy Engine & AI Review...');

@@ -311,3 +311,25 @@ def download_pdf_report(claim_id: str, db: Session = Depends(get_db)):
             "Content-Disposition": f"attachment; filename=FraudFusion_Investigation_{claim_id}.pdf"
         }
     )
+
+@router.post("/reset-demo")
+def reset_demonstration_endpoint(db: Session = Depends(get_db)):
+    """
+    Clears newly submitted test claims, duplicate results, and verification dossiers
+    while preserving seeded historical records. Ideal for resetting before faculty demonstrations.
+    """
+    try:
+        d1 = db.query(DuplicateClaimResult).delete()
+        d2 = db.query(VerificationReport).delete()
+        d3 = db.query(NewClaim).delete()
+        db.commit()
+        return {
+            "status": "SUCCESS",
+            "message": "Demonstration database reset successfully. Historical claims preserved.",
+            "deleted_test_claims": d3,
+            "deleted_duplicate_results": d1,
+            "deleted_verification_reports": d2
+        }
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=f"Database reset failure: {str(e)}")
