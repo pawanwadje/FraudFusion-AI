@@ -27,6 +27,66 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnBorderline) btnBorderline.addEventListener('click', () => loadSample('borderline_sample'));
   const btnClear = document.getElementById('btn-clear-form');
   if (btnClear) btnClear.addEventListener('click', clearForm);
+
+  // 5. Handle automation URL parameters for demo & screenshot captures
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('demo') === 'investigation_instant') {
+    fetch('/static/demo_investigation.json')
+      .then(r => r.json())
+      .then(data => {
+        renderInvestigationDossier(data);
+        const dossier = document.getElementById('investigation-results-dossier');
+        if (dossier) {
+          dossier.style.display = 'block';
+          dossier.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+      })
+      .catch(console.error);
+  } else if (urlParams.get('demo') === 'predict_instant') {
+    switchTab('predict');
+    fetch('/static/demo_prediction.json')
+      .then(r => r.json())
+      .then(data => {
+        renderPredictResults(data);
+        const results = document.getElementById('results-area');
+        if (results) {
+          results.style.display = 'block';
+          results.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+      })
+      .catch(console.error);
+  } else if (urlParams.get('demo') === 'investigation') {
+    setTimeout(() => {
+      const demoBtn = document.getElementById('demo-high-risk');
+      if (demoBtn) {
+        demoBtn.click();
+        setTimeout(() => {
+          const submitBtn = document.getElementById('btn-run-investigation');
+          if (submitBtn) submitBtn.click();
+          setTimeout(() => {
+            const dossier = document.getElementById('investigation-results-dossier');
+            if (dossier) dossier.scrollIntoView({ behavior: 'instant', block: 'start' });
+          }, 3000);
+        }, 500);
+      }
+    }, 500);
+  } else if (urlParams.get('demo') === 'predict') {
+    setTimeout(() => {
+      switchTab('predict');
+      setTimeout(() => {
+        const btnFraud = document.getElementById('btn-load-fraud');
+        if (btnFraud) btnFraud.click();
+        setTimeout(() => {
+          const btnSubmit = document.getElementById('btn-submit');
+          if (btnSubmit) btnSubmit.click();
+          setTimeout(() => {
+            const results = document.getElementById('results-area');
+            if (results) results.scrollIntoView({ behavior: 'instant', block: 'start' });
+          }, 1500);
+        }, 500);
+      }, 500);
+    }, 500);
+  }
 });
 
 // SPA Tab Switching Logic
@@ -759,25 +819,27 @@ function setupVivaScenarios() {
     });
   }
 
-  // Bind Reset Demo Data button
-  const btnReset = document.getElementById('btn-reset-demo');
-  if (btnReset) {
-    btnReset.addEventListener('click', async () => {
-      if (!confirm('Reset demonstration database to clean baseline? This removes test submissions while keeping 253 historical claims.')) return;
-      try {
-        const res = await fetch('/api/claims/reset-demo', { method: 'POST' });
-        if (res.ok) {
-          const resData = await res.json();
-          showToast('Demonstration database reset! Cleaned ' + resData.deleted_test_claims + ' test records.');
-          loadDashboardStats();
-        } else {
-          alert('Failed to reset demo database.');
-        }
-      } catch (err) {
-        alert('Network error resetting database.');
+  // Bind Reset Demo Data buttons (Header & Viva Bar)
+  const resetHandler = async () => {
+    if (!confirm('Reset demonstration database to clean baseline? This removes test submissions while keeping 253 historical claims.')) return;
+    try {
+      const res = await fetch('/api/claims/reset-demo', { method: 'POST' });
+      if (res.ok) {
+        const resData = await res.json();
+        showToast('Demonstration database reset! Cleaned ' + resData.deleted_test_claims + ' test records.');
+        loadDashboardStats();
+      } else {
+        alert('Failed to reset demo database.');
       }
-    });
-  }
+    } catch (err) {
+      alert('Network error resetting database.');
+    }
+  };
+
+  const btnReset = document.getElementById('btn-reset-demo');
+  if (btnReset) btnReset.addEventListener('click', resetHandler);
+  const btnResetDemo = document.getElementById('demo-reset-db');
+  if (btnResetDemo) btnResetDemo.addEventListener('click', resetHandler);
 }
 
 function loadScenario(sc) {

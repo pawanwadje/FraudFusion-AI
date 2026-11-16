@@ -46,10 +46,12 @@
         </a>
       </nav>
 
-      <div class="system-status">
-        <span class="status-dot"></span>
-        <span id="backend-status">FastAPI Active</span>
-        <button id="btn-reset-demo" class="btn btn-outline" style="padding: 4px 10px; font-size: 11px; margin-left: 10px; border-color: rgba(148, 163, 184, 0.4); color: var(--text-secondary);" title="Clear test submissions and reset to clean historical baseline">🔄 Reset Demo DB</button>
+      <div class="header-actions">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span id="backend-status">FastAPI Active</span>
+        </div>
+        <button id="btn-reset-demo" class="btn btn-scenario btn-scenario-reset" title="Clear test submissions and reset to clean 253 historical baseline">🔄 Reset Demo DB</button>
       </div>
     </div>
   </header>
@@ -118,6 +120,7 @@
           <button type="button" class="btn btn-scenario" id="demo-exact-dup">3. Exact Duplicate (History)</button>
           <button type="button" class="btn btn-scenario" id="demo-expired-policy">4. Expired Policy</button>
           <button type="button" class="btn btn-scenario btn-sample-fraud" id="demo-high-risk">5. Combined High Risk</button>
+          <button type="button" class="btn btn-scenario btn-scenario-reset" id="demo-reset-db" title="Clear test submissions and reset to clean 253 historical baseline">🔄 Reset Demo DB</button>
         </div>
       </div>
 

@@ -18,6 +18,33 @@ Vehicle insurance fraud costs global insurers billions annually and accounts for
 
 ---
 
+## 📸 Application Interface & Output Demonstration Screenshots
+
+### 1. Multi-Agent Claim Investigation & Forensic Dossier
+The core operational view synthesizes vehicle Registration Certificate (RC) OCR extraction, PostgreSQL historical duplicate detection, policy window validation, pre-trained ML ensemble consensus, dual Groq-powered AI agents, and a mathematical risk score breakdown with deduplicated group caps:
+
+![Claim Investigation Platform Dossier](docs/screenshots/claim_investigation_dossier.png)
+
+> **Key Visual Capabilities Demonstrated:**
+> - **Unified Header & Viva Presets**: Clean SPA header featuring the `🔄 Reset Demo DB` button with identical typography, glassmorphism styling, and padding matching the 5 viva demonstration scenario buttons.
+> - **4 Core Forensic Pillars**: Real-time evaluation across (1) RC Consistency Table with normalized Indian plates, (2) PostgreSQL Duplicate Claim cross-referencing, (3) Policy active coverage timeline, and (4) ML Stacking Ensemble Meta-Learner probability.
+> - **Dual-Agent AI Synthesis**: Primary Fraud Reasoning Agent generates structured evidence summaries, while the Senior Investigation Review Officer performs supervisory critique with automated hallucination defenses.
+> - **Mathematical Risk Score Breakdown Table**: Anti-overlap deduplicated score matrix showing individual positive weights, evaluation groups, and detailed audit explanations with responsive styling and zero text overflow.
+
+---
+
+### 2. Tabular Machine Learning Prediction & Stacking Analytics
+The ML Models (Predict) module allows adjusters and researchers to evaluate claims across 31 tabular features using an ensemble of Random Forest, XGBoost, and Isolation Forest models combined through a Stacking Meta-Learner:
+
+![ML Models Stacking Ensemble Verdict & Analytics](docs/screenshots/ml_models_predict_verdict.png)
+
+> **Key Visual Capabilities Demonstrated:**
+> - **Meta-Learner Final Verdict Gauge**: High-contrast, dynamic confidence gauge (`92.1% High-confidence Fraud`) displaying ensemble consensus with automated underwriting directives.
+> - **Tri-Model Consensus Cards**: Individual probability distributions for Random Forest, XGBoost, and Isolation Forest anomaly scores.
+> - **Explainable Model Analytics**: Top feature importance predictors and comparative model probability charts powered by Chart.js.
+
+---
+
 ## 🏛️ System Architecture
 
 ```mermaid

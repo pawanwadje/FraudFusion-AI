@@ -1,0 +1,305 @@
+{
+  "status": "success",
+  "claim_id": "CLM-2026-1004",
+  "claim_data": {
+    "id": 93,
+    "claim_id": "CLM-2026-1004",
+    "policy_number": "POL-DEFAULT-001",
+    "registration_number": "DL01AB0001",
+    "owner_name": "Anonymous Claimant",
+    "vehicle_make": "Honda",
+    "vehicle_model": "City",
+    "vehicle_class": "Motor Car (LMV)",
+    "fuel_type": "Petrol",
+    "policy_start_date": "2024-01-01",
+    "policy_expiry_date": "2025-01-01",
+    "accident_date": "2024-06-01",
+    "claim_amount": 25000.0,
+    "claim_category": "Own Damage",
+    "repair_shop_name": "Apex Auto Care",
+    "claim_description": "",
+    "rc_document_hash": null,
+    "created_at": "2026-11-16T18:03:04.055067+00:00"
+  },
+  "rc_extracted": {},
+  "rc_verification": {
+    "overall_status": "INSUFFICIENT_DATA",
+    "match_score": 0.0,
+    "field_comparisons": {
+      "registration_number": {
+        "field_name": "Registration Number",
+        "claim_value": null,
+        "rc_value": null,
+        "status": "MISSING_IN_BOTH",
+        "similarity": 0.0,
+        "explanation": "Registration number missing in both claim and RC."
+      },
+      "owner_name": {
+        "field_name": "Owner Name",
+        "claim_value": null,
+        "rc_value": null,
+        "status": "MISSING_IN_BOTH",
+        "similarity": 0.0,
+        "explanation": "Owner name missing in both claim and RC."
+      },
+      "vehicle_make": {
+        "field_name": "Vehicle Manufacturer",
+        "claim_value": null,
+        "rc_value": null,
+        "status": "MISSING_IN_CLAIM",
+        "similarity": 0.0,
+        "explanation": "Vehicle make missing in claim."
+      },
+      "vehicle_model": {
+        "field_name": "Vehicle Model",
+        "claim_value": null,
+        "rc_value": null,
+        "status": "MISSING_IN_CLAIM",
+        "similarity": 0.0,
+        "explanation": "Vehicle model missing in claim."
+      },
+      "fuel_type": {
+        "field_name": "Fuel Type",
+        "claim_value": null,
+        "rc_value": null,
+        "status": "MISSING_IN_CLAIM",
+        "similarity": 0.0,
+        "explanation": "Fuel type missing in claim."
+      },
+      "vehicle_class": {
+        "field_name": "Vehicle Class",
+        "claim_value": null,
+        "rc_value": null,
+        "status": "MISSING_IN_CLAIM",
+        "similarity": 0.0,
+        "explanation": "Vehicle class missing in claim."
+      }
+    },
+    "matching_fields": [],
+    "mismatching_fields": [],
+    "missing_fields": [
+      "Registration Number",
+      "Owner Name",
+      "Vehicle Manufacturer",
+      "Vehicle Model",
+      "Fuel Type",
+      "Vehicle Class"
+    ],
+    "discrepancies_summary": "Insufficient data to establish vehicle consistency.",
+    "recommendation": "Reject automated processing: Missing vehicle registration number on claim or RC document.",
+    "disclaimer": "Demonstration consistency check only. Findings do not constitute official government vehicle registration authentication or an insurance claim rejection decision.",
+    "status": "INSUFFICIENT_DATA"
+  },
+  "duplicate_detection": {
+    "has_duplicate": false,
+    "highest_match_category": "NO_MATCH_FOUND",
+    "highest_similarity_score": 0.0,
+    "matches_count": 0,
+    "matches": [],
+    "summary": "No duplicate or repeat claim records found in the database.",
+    "category": "NO_MATCH_FOUND"
+  },
+  "policy_validation": {
+    "status": "POLICY_ACTIVE",
+    "is_valid": true,
+    "policy_start_date": "2024-01-01",
+    "policy_expiry_date": "2025-01-01",
+    "accident_date": "2024-06-01",
+    "days_difference": 152,
+    "explanation": "Policy active and valid on accident date 2024-06-01.",
+    "inceptional_flag": false,
+    "pre_expiry_flag": false
+  },
+  "ml_predictions": {
+    "random_forest": {
+      "label": "Not Fraud",
+      "confidence": 45.1,
+      "raw_prob": 0.450808742854074
+    },
+    "xgboost": {
+      "label": "Fraud",
+      "confidence": 70.2,
+      "raw_prob": 0.7021701335906982
+    },
+    "isolation_forest": {
+      "label": "Not Fraud",
+      "confidence": 34.5,
+      "raw_prob": 0.3447688829540996
+    },
+    "ensemble": {
+      "label": "Fraud",
+      "confidence": 76.8,
+      "raw_prob": 0.7684253543776419,
+      "decision_fusion": "High-confidence Fraud"
+    }
+  },
+  "ml_prediction": {
+    "random_forest": {
+      "label": "Not Fraud",
+      "confidence": 45.1,
+      "raw_prob": 0.450808742854074
+    },
+    "xgboost": {
+      "label": "Fraud",
+      "confidence": 70.2,
+      "raw_prob": 0.7021701335906982
+    },
+    "isolation_forest": {
+      "label": "Not Fraud",
+      "confidence": 34.5,
+      "raw_prob": 0.3447688829540996
+    },
+    "ensemble": {
+      "label": "Fraud",
+      "confidence": 76.8,
+      "raw_prob": 0.7684253543776419,
+      "decision_fusion": "High-confidence Fraud"
+    }
+  },
+  "agents": {
+    "fraud_reasoning": {
+      "investigation_summary": "Mixed model signals with ensemble indicating fraud, but critical vehicle registration data missing; policy is active and no duplicate found.",
+      "evidence_found": [
+        "Ensemble model predicts Fraud with 76.8% confidence (decision_fusion: High-confidence Fraud).",
+        "XGBoost model predicts Fraud with 70.2% confidence.",
+        "Random Forest and Isolation Forest predict Not Fraud but with low confidence (45.1% and 34.5%).",
+        "RC verification overall status INSUFFICIENT_DATA; registration number, owner name, and vehicle details missing in both claim and RC.",
+        "Duplicate detection found no matching prior claims.",
+        "Policy validation shows POLICY_ACTIVE, valid on accident date 2024-06-01.",
+        "Claim attributes: amount 25000.0, category Own Damage, repair shop Apex Auto Care."
+      ],
+      "suspicious_indicators": [
+        "High\u2011confidence fraud prediction from ensemble model despite low confidence from other models.",
+        "Absence of registration number and owner details prevents vehicle consistency verification.",
+        "Missing vehicle make, model, fuel type, and class in claim data."
+      ],
+      "missing_information": [
+        "Registration Number",
+        "Owner Name",
+        "Vehicle Manufacturer",
+        "Vehicle Model",
+        "Fuel Type",
+        "Vehicle Class"
+      ],
+      "supporting_reasons": [
+        "The ensemble model aggregates multiple predictions and flags fraud with the strongest confidence, outweighing lower\u2011confidence non\u2011fraud signals.",
+        "RC verification cannot confirm vehicle identity, a key requirement for Own Damage claims, leading to an INSUFFICIENT_DATA status.",
+        "While the policy is active, the lack of essential vehicle documentation raises risk of false or fabricated claim.",
+        "No historical duplicate reduces the likelihood of repeat fraud, but does not mitigate the current data gaps."
+      ],
+      "recommended_next_action": "Escalate to manual review: request complete vehicle registration documents and owner verification before any payout decision.",
+      "is_fallback": false
+    },
+    "senior_review": {
+      "review_status": "REQUIRES_MANUAL_REVIEW",
+      "observations": [
+        "Ensemble model flags fraud with 76.8% confidence, but two other models predict Not Fraud with low confidence.",
+        "Vehicle registration number, owner name, and key vehicle attributes are missing from both claim and RC documents, resulting in INSUFFICIENT_DATA status.",
+        "Policy is active and valid on the accident date; no duplicate claim found in the system.",
+        "Missing essential vehicle documentation undermines the reliability of any ML prediction for an Own Damage claim."
+      ],
+      "identified_contradictions": [
+        "Primary reasoning treats the ensemble's high\u2011confidence fraud label as decisive, despite the absence of core vehicle verification data.",
+        "The statement that the ensemble \"outweighs\" lower\u2011confidence non\u2011fraud signals ignores the fact that model inputs are incomplete, making the confidence figures potentially misleading."
+      ],
+      "corrections": [
+        "Model confidence scores should be qualified with the data completeness context; without registration details, the ensemble prediction cannot be considered definitive.",
+        "The recommendation to \u201cEscalate to manual review\u201d is appropriate, but the justification must emphasize data insufficiency rather than reliance on a single model output."
+      ],
+      "final_recommendation": "Place the claim on hold and initiate manual review: request complete vehicle registration documents, owner identification, and any missing vehicle specifications before any fraud determination or payout.",
+      "review_summary": "Mixed model signals combined with critical missing vehicle data render the automated decision unreliable. While the policy is valid and no duplicate exists, the lack of registration and ownership information necessitates manual verification. The claim should be flagged for manual review pending additional documentation.",
+      "hallucination_flags": [],
+      "is_fallback": false
+    }
+  },
+  "fraud_reasoning": {
+    "investigation_summary": "Mixed model signals with ensemble indicating fraud, but critical vehicle registration data missing; policy is active and no duplicate found.",
+    "evidence_found": [
+      "Ensemble model predicts Fraud with 76.8% confidence (decision_fusion: High-confidence Fraud).",
+      "XGBoost model predicts Fraud with 70.2% confidence.",
+      "Random Forest and Isolation Forest predict Not Fraud but with low confidence (45.1% and 34.5%).",
+      "RC verification overall status INSUFFICIENT_DATA; registration number, owner name, and vehicle details missing in both claim and RC.",
+      "Duplicate detection found no matching prior claims.",
+      "Policy validation shows POLICY_ACTIVE, valid on accident date 2024-06-01.",
+      "Claim attributes: amount 25000.0, category Own Damage, repair shop Apex Auto Care."
+    ],
+    "suspicious_indicators": [
+      "High\u2011confidence fraud prediction from ensemble model despite low confidence from other models.",
+      "Absence of registration number and owner details prevents vehicle consistency verification.",
+      "Missing vehicle make, model, fuel type, and class in claim data."
+    ],
+    "missing_information": [
+      "Registration Number",
+      "Owner Name",
+      "Vehicle Manufacturer",
+      "Vehicle Model",
+      "Fuel Type",
+      "Vehicle Class"
+    ],
+    "supporting_reasons": [
+      "The ensemble model aggregates multiple predictions and flags fraud with the strongest confidence, outweighing lower\u2011confidence non\u2011fraud signals.",
+      "RC verification cannot confirm vehicle identity, a key requirement for Own Damage claims, leading to an INSUFFICIENT_DATA status.",
+      "While the policy is active, the lack of essential vehicle documentation raises risk of false or fabricated claim.",
+      "No historical duplicate reduces the likelihood of repeat fraud, but does not mitigate the current data gaps."
+    ],
+    "recommended_next_action": "Escalate to manual review: request complete vehicle registration documents and owner verification before any payout decision.",
+    "is_fallback": false
+  },
+  "senior_review": {
+    "review_status": "REQUIRES_MANUAL_REVIEW",
+    "observations": [
+      "Ensemble model flags fraud with 76.8% confidence, but two other models predict Not Fraud with low confidence.",
+      "Vehicle registration number, owner name, and key vehicle attributes are missing from both claim and RC documents, resulting in INSUFFICIENT_DATA status.",
+      "Policy is active and valid on the accident date; no duplicate claim found in the system.",
+      "Missing essential vehicle documentation undermines the reliability of any ML prediction for an Own Damage claim."
+    ],
+    "identified_contradictions": [
+      "Primary reasoning treats the ensemble's high\u2011confidence fraud label as decisive, despite the absence of core vehicle verification data.",
+      "The statement that the ensemble \"outweighs\" lower\u2011confidence non\u2011fraud signals ignores the fact that model inputs are incomplete, making the confidence figures potentially misleading."
+    ],
+    "corrections": [
+      "Model confidence scores should be qualified with the data completeness context; without registration details, the ensemble prediction cannot be considered definitive.",
+      "The recommendation to \u201cEscalate to manual review\u201d is appropriate, but the justification must emphasize data insufficiency rather than reliance on a single model output."
+    ],
+    "final_recommendation": "Place the claim on hold and initiate manual review: request complete vehicle registration documents, owner identification, and any missing vehicle specifications before any fraud determination or payout.",
+    "review_summary": "Mixed model signals combined with critical missing vehicle data render the automated decision unreliable. While the policy is valid and no duplicate exists, the lack of registration and ownership information necessitates manual verification. The claim should be flagged for manual review pending additional documentation.",
+    "hallucination_flags": [],
+    "is_fallback": false
+  },
+  "risk_assessment": {
+    "final_score": 25.0,
+    "raw_score": 25.0,
+    "risk_category": "MEDIUM",
+    "applied_caps": [],
+    "caps_applied": [],
+    "score_breakdown": [
+      {
+        "indicator": "Missing RC Information",
+        "group": "Document Verification",
+        "weight": 5.0,
+        "applied_weight": 5.0,
+        "reason": "RC document lacks required vehicle identification fields.",
+        "indicator_name": "Missing RC Information",
+        "evaluation_group": "Document Verification",
+        "score_awarded": 5.0,
+        "description": "RC document lacks required vehicle identification fields."
+      },
+      {
+        "indicator": "ML Stacking Ensemble High Fraud Risk (76%)",
+        "group": "Machine Learning",
+        "weight": 20.0,
+        "applied_weight": 20.0,
+        "reason": "Meta-learner stacking ensemble produced elevated fraud probability (76%).",
+        "indicator_name": "ML Stacking Ensemble High Fraud Risk (76%)",
+        "evaluation_group": "Machine Learning",
+        "score_awarded": 20.0,
+        "description": "Meta-learner stacking ensemble produced elevated fraud probability (76%)."
+      }
+    ],
+    "weight_version": "1.0.0",
+    "label": "Demonstration Investigation Risk Score \u2013 Not a Fraud Probability",
+    "recommended_action": "Moderate Risk: Route to claims adjuster for desk audit and verification of identified anomalies.",
+    "overall_risk_score": 25.0,
+    "risk_level": "MEDIUM"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "status": "success",
+  "claim_summary": {
+    "make": "Honda",
+    "policy_type": "Sedan - All Perils",
+    "age": 17,
+    "fault": "Policy Holder",
+    "deductible": 400
+  },
+  "random_forest": {
+    "name": "Random Forest",
+    "algorithm": "Bagging Ensemble",
+    "label": "Fraud",
+    "confidence": 95.3,
+    "raw_prob": 0.9534,
+    "metrics": {
+      "name": "Random Forest",
+      "algorithm": "Bagging Ensemble of Decision Trees",
+      "accent_color": "#10B981",
+      "accuracy": 0.916,
+      "precision": 0.2744,
+      "recall": 0.2432,
+      "f1": 0.2579,
+      "roc_auc": 0.8424,
+      "pr_auc": 0.2392,
+      "confusion_matrix": {
+        "tn": 2780,
+        "fp": 119,
+        "fn": 140,
+        "tp": 45
+      }
+    }
+  },
+  "xgboost": {
+    "name": "XGBoost",
+    "algorithm": "Gradient Boosting",
+    "label": "Fraud",
+    "confidence": 77.8,
+    "raw_prob": 0.7777,
+    "metrics": {
+      "name": "XGBoost",
+      "algorithm": "Sequential Gradient Boosted Decision Trees",
+      "accent_color": "#0EA5E9",
+      "accuracy": 0.6385,
+      "precision": 0.1327,
+      "recall": 0.9081,
+      "f1": 0.2316,
+      "roc_auc": 0.8339,
+      "pr_auc": 0.2283,
+      "confusion_matrix": {
+        "tn": 1801,
+        "fp": 1098,
+        "fn": 17,
+        "tp": 168
+      }
+    }
+  },
+  "isolation_forest": {
+    "name": "Isolation Forest",
+    "algorithm": "Anomaly Detection",
+    "label": "Not Fraud",
+    "confidence": 42.2,
+    "raw_prob": 0.4216,
+    "raw_anomaly_score": 0.4556,
+    "metrics": {
+      "name": "Isolation Forest",
+      "algorithm": "Unsupervised Anomaly Detection",
+      "accent_color": "#F59E0B",
+      "accuracy": 0.8693,
+      "precision": 0.0775,
+      "recall": 0.1081,
+      "f1": 0.0903,
+      "roc_auc": 0.4954,
+      "pr_auc": 0.0649,
+      "confusion_matrix": {
+        "tn": 2661,
+        "fp": 238,
+        "fn": 165,
+        "tp": 20
+      }
+    }
+  },
+  "ensemble": {
+    "name": "Meta-Learner Stacking Ensemble",
+    "algorithm": "Logistic Regression Stacking",
+    "label": "Fraud",
+    "confidence": 92.1,
+    "raw_prob": 0.9211,
+    "decision_fusion": "High-confidence Fraud",
+    "fusion_badge": "fraud",
+    "explanation": "High risk confirmed: The meta-learner recorded strong fraud probability (\u226565%) with consensus from at least 2 base models.",
+    "metrics": {
+      "name": "Meta-Learner Stacking Ensemble",
+      "accent_color": "#F43F5E",
+      "algorithm": "Logistic Regression Meta-Classifier",
+      "accuracy": 0.6453,
+      "precision": 0.1332,
+      "recall": 0.8919,
+      "f1": 0.2317,
+      "roc_auc": 0.8417,
+      "pr_auc": 0.2537,
+      "confusion_matrix": {
+        "tn": 1825,
+        "fp": 1074,
+        "fn": 20,
+        "tp": 165
+      }
+    }
+  },
+  "comparison": {
+    "all_agree": false,
+    "agreement_note": "Base models show split indicators (2 Fraud vs 1 Legitimate).",
+    "votes_fraud": 2,
+    "votes_total": 3
+  },
+  "top_features": [
+    {
+      "feature": "Fault_Policy Holder",
+      "importance": 7.83
+    },
+    {
+      "feature": "Fault_Third Party",
+      "importance": 7.55
+    },
+    {
+      "feature": "Age",
+      "importance": 5.32
+    },
+    {
+      "feature": "BasePolicy_Liability",
+      "importance": 4.45
+    },
+    {
+      "feature": "RepNumber",
+      "importance": 4.27
+    },
+    {
+      "feature": "PolicyType_Sedan - Liability",
+      "importance": 4.25
+    },
+    {
+      "feature": "VehicleCategory_Sport",
+      "importance": 3.44
+    },
+    {
+      "feature": "WeekOfMonth",
+      "importance": 2.6
+    }
+  ]
+}
