@@ -163,9 +163,25 @@ header {
 .dot-iso { background-color: var(--color-iso); }
 
 .header-actions {
-  display: flex;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.header-actions .btn-scenario-reset {
+  padding: 6px 14px;
+  font-size: 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  line-height: 1.4;
 }
 
 .system-status {
@@ -1463,8 +1479,12 @@ footer {
   }
 
   .header-actions {
-    flex-wrap: wrap;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
     gap: 8px;
+    flex-shrink: 0;
   }
 
   .page-title-banner h2 {
@@ -1571,6 +1591,25 @@ footer {
     width: 36px;
     height: 36px;
     font-size: 18px;
+  }
+
+  .header-actions {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .system-status {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  .header-actions .btn-scenario-reset {
+    padding: 5px 10px;
+    font-size: 11px;
   }
 
   .sample-buttons .btn {
