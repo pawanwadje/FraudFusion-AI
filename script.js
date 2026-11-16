@@ -121,6 +121,7 @@ function switchTab(tabId) {
   const targetPage = document.getElementById(`page-${tabId}`);
   if (targetPage) {
     targetPage.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // Load Model Deep-Dive Details if navigating to RF, XGB, or ISO
@@ -173,11 +174,15 @@ function showToast(msg) {
   if (!statusEl) return;
   const originalText = statusEl.innerText;
   statusEl.innerText = msg;
-  statusEl.style.color = '#0EA5E9';
+  statusEl.style.color = '#38bdf8';
+  statusEl.classList.remove('toast-active');
+  void statusEl.offsetWidth; // Trigger reflow for animation restart
+  statusEl.classList.add('toast-active');
   setTimeout(() => {
     statusEl.innerText = originalText;
     statusEl.style.color = '';
-  }, 2500);
+    statusEl.classList.remove('toast-active');
+  }, 2600);
 }
 
 // Form Submit Handler
