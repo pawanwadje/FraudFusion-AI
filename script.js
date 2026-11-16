@@ -55,6 +55,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       })
       .catch(console.error);
+  } else if (urlParams.get('demo') === 'iso') {
+    switchTab('iso');
   } else if (urlParams.get('demo') === 'investigation') {
     setTimeout(() => {
       const demoBtn = document.getElementById('demo-high-risk');

@@ -45,6 +45,20 @@ The ML Models (Predict) module allows adjusters and researchers to evaluate clai
 
 ---
 
+### 3. Isolation Forest Unsupervised Anomaly Detection Deep-Dive
+The Isolation Forest module detects novel, zero-day fraud patterns by isolating anomalous claims through random feature partitioning without relying exclusively on labeled fraud tags:
+
+![Isolation Forest Model Deep-Dive & Anomaly Distribution](docs/screenshots/isolation_forest_deep_dive.png)
+
+> **Key Visual Capabilities Demonstrated:**
+> - **Integrated Header Status Pill**: Demonstrates the unified `[ 🟢 FastAPI Active | 🔄 Reset Demo DB ]` side-by-side header component with zero text wrapping.
+> - **Live Claim Tested Verdict Banner**: Displays the active claim's anomaly classification against the calibrated 0.4670 decision threshold.
+> - **Empirical Anomaly Metrics**: Evaluates 86.93% test accuracy, highlighting its complementary role alongside supervised classifiers.
+> - **Hyperparameter Architecture**: Fully documented model configuration (200 isolation trees, `contamination=0.0598` anchored to dataset fraud prevalence, `max_samples=256`).
+> - **Anomaly Score Distribution Curve**: Interactive Chart.js visualization mapping score distributions between legitimate policyholders and anomalous outliers.
+
+---
+
 ## 🏛️ System Architecture
 
 ```mermaid

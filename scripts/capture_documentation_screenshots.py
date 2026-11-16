@@ -15,7 +15,7 @@ def generate_screenshots():
         "--headless",
         "--disable-gpu",
         "--hide-scrollbars",
-        "--window-size=1400,2150",
+        "--window-size=1400,2380",
         "--screenshot=C:/Users/ASUS/FraudFusion AI/docs/screenshots/claim_investigation.png",
         "http://127.0.0.1:5000/?demo=investigation_instant"
     ]
@@ -23,11 +23,9 @@ def generate_screenshots():
     if os.path.exists("docs/screenshots/claim_investigation.png"):
         size1 = os.path.getsize("docs/screenshots/claim_investigation.png")
         print(f"   ✓ Generated docs/screenshots/claim_investigation.png ({size1:,} bytes)")
-        # Create focused dossier crop
         try:
             im1 = Image.open("docs/screenshots/claim_investigation.png")
-            # Crop to show the full Dossier, Pillars, Agents, and Breakdown
-            crop1 = im1.crop((0, 70, 1400, 2050))
+            crop1 = im1.crop((0, 70, 1400, 2300))
             crop1.save("docs/screenshots/claim_investigation_dossier.png", quality=95)
             print("   ✓ Saved focused docs/screenshots/claim_investigation_dossier.png")
         except Exception as e:
@@ -47,7 +45,6 @@ def generate_screenshots():
     if os.path.exists("docs/screenshots/ml_models_predict.png"):
         size2 = os.path.getsize("docs/screenshots/ml_models_predict.png")
         print(f"   ✓ Generated docs/screenshots/ml_models_predict.png ({size2:,} bytes)")
-        # Create focused verdict crop
         try:
             im2 = Image.open("docs/screenshots/ml_models_predict.png")
             crop2 = im2.crop((0, 1200, 1400, 2220))
@@ -55,6 +52,21 @@ def generate_screenshots():
             print("   ✓ Saved focused docs/screenshots/ml_models_predict_verdict.png")
         except Exception as e:
             print("   [!] Crop error:", e)
+
+    print("3. Capturing Isolation Forest Deep-Dive screenshot via Edge Headless...")
+    cmd3 = [
+        edge_bin,
+        "--headless",
+        "--disable-gpu",
+        "--hide-scrollbars",
+        "--window-size=1400,1200",
+        "--screenshot=C:/Users/ASUS/FraudFusion AI/docs/screenshots/isolation_forest_deep_dive.png",
+        "http://127.0.0.1:5000/?demo=iso"
+    ]
+    subprocess.run(cmd3, capture_output=True, text=True)
+    if os.path.exists("docs/screenshots/isolation_forest_deep_dive.png"):
+        size3 = os.path.getsize("docs/screenshots/isolation_forest_deep_dive.png")
+        print(f"   ✓ Generated docs/screenshots/isolation_forest_deep_dive.png ({size3:,} bytes)")
 
 if __name__ == "__main__":
     generate_screenshots()
