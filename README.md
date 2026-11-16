@@ -348,6 +348,9 @@ python -m uvicorn app:app --host 127.0.0.1 --port 5000 --reload
 ```
 Navigate to `http://127.0.0.1:5000` in your web browser.
 
+> [!TIP]
+> **Live Cloud Deployment**: [https://fraudfusion-ai.onrender.com/](https://fraudfusion-ai.onrender.com/)
+
 ---
 
 ## 🧪 Comprehensive Automated Testing
